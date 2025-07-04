@@ -1,0 +1,256 @@
+/* src/register.scss */
+
+@use "sass:color"; // For color manipulation
+
+:root {
+  --color-white: #ffffff;
+  --color-light-gray: #f0f2f5;
+  --color-dark-gray: #333;
+  --color-black: #121212;
+  --color-blue: #1a73e8; // A vibrant blue for links/accents
+  --color-glass-bg: rgba(255, 255, 255, 0.15); // Semi-transparent white for glassy effect
+  --color-glass-border: rgba(255, 255, 255, 0.3); // Lighter border for glassy effect
+  --color-text-light: rgba(255, 255, 255, 0.8); // Light text on dark/glassy background
+  --color-input-bg: rgba(255, 255, 255, 0.05); // Very subtle input background
+  --color-input-border: rgba(255, 255, 255, 0.2); // Input border
+  --color-button-bg: rgba(255, 255, 255, 0.1); // Button background
+  --color-button-border: rgba(255, 255, 255, 0.3); // Button border
+
+  --shadow-glass: 0 8px 32px 0 rgba(0, 0, 0, 0.37); // Stronger shadow for glassy look
+  --shadow-button: 0 2px 5px rgba(0, 0, 0, 0.2);
+}
+
+body {
+  margin: 0;
+  font-family: 'Inter', sans-serif; /* Using Inter font as a modern choice */
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  overflow: hidden; /* Prevent scrollbars if background image is large */
+}
+
+.register-page {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 100vh;
+  width: 100vw;
+  background: url('https://st.ebomb.edu.vn/src/mshoajunior-image/2023/02/04/mshoajunior-trung-tam-tieng-anh-cho-tre-em-o-tphcm-8.jpg') no-repeat center center / cover; /* Placeholder background image */
+  position: relative;
+  overflow: hidden; /* Ensure content doesn't overflow */
+
+  .background-overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.5); /* Dark overlay to make text more readable */
+    z-index: 1;
+  }
+
+  .main {
+    position: relative;
+    z-index: 2; /* Ensure content is above overlay */
+    width: 100%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+  }
+
+  .container {
+    max-width: 1200px;
+    width: 100%;
+    padding: 20px;
+    box-sizing: border-box;
+  }
+
+  .wrapper {
+    max-width: 450px; /* Adjusted width for the glassy card */
+    width: 100%;
+    margin: 0 auto;
+    padding: 40px; /* Increased padding */
+    background: var(--color-glass-bg);
+    border-radius: 16px; /* More rounded corners */
+    box-shadow: var(--shadow-glass);
+    backdrop-filter: blur(10px); /* Glassy blur effect */
+    -webkit-backdrop-filter: blur(10px); /* For Safari */
+    border: 1px solid var(--color-glass-border); /* Subtle glassy border */
+    box-sizing: border-box;
+    display: flex;
+    flex-direction: column;
+    align-items: center; /* Center content horizontally */
+  }
+
+  .heading {
+    text-align: center;
+    margin-bottom: 30px;
+
+    .text-large {
+      font-size: 2.5em; /* Larger title */
+      font-weight: 700;
+      color: var(--color-white); /* White text for glassy background */
+      text-shadow: 0 0 10px rgba(0, 0, 0, 0.5); /* Subtle text shadow */
+      margin-bottom: 10px;
+    }
+
+    .form-description {
+      font-size: 1.1em;
+      color: var(--color-text-light);
+      margin-top: 0;
+    }
+  }
+
+  .register-form { /* Changed from .login-form to .register-form */
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    gap: 20px; /* Space between form elements */
+
+    .input-group {
+      position: relative;
+      display: flex;
+      align-items: center;
+      background: var(--color-input-bg);
+      border-radius: 8px;
+      border: 1px solid var(--color-input-border);
+      overflow: hidden;
+      transition: all 0.3s ease;
+
+      &:focus-within {
+        border-color: var(--color-blue);
+        box-shadow: 0 0 0 2px rgba(26, 115, 232, 0.3); /* Blue focus ring */
+      }
+
+      .input-icon {
+        padding: 12px;
+        color: var(--color-text-light);
+        flex-shrink: 0;
+      }
+
+      .input-field {
+        flex-grow: 1;
+        padding: 12px 15px;
+        background: transparent;
+        border: none;
+        outline: none;
+        color: var(--color-white);
+        font-size: 1em;
+        width: 100%; /* Ensure input takes available width */
+
+        &::placeholder {
+          color: rgba(255, 255, 255, 0.6);
+        }
+
+        // Autocomplete styles for Chrome/Safari
+        &:-webkit-autofill,
+        &:-webkit-autofill:hover,
+        &:-webkit-autofill:focus,
+        &:-webkit-autofill:active {
+          -webkit-box-shadow: 0 0 0px 1000px var(--color-input-bg) inset !important;
+          -webkit-text-fill-color: var(--color-white) !important;
+          border: 1px solid var(--color-input-border) !important;
+        }
+      }
+    }
+
+    .register-button { /* Changed from .login-button to .register-button */
+      width: 100%;
+      padding: 15px 20px;
+      background: var(--color-button-bg);
+      border: 1px solid var(--color-button-border);
+      border-radius: 8px;
+      color: var(--color-white);
+      font-size: 1.2em;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      box-shadow: var(--shadow-button);
+      text-transform: uppercase;
+      letter-spacing: 1px;
+
+      &:hover {
+        background: rgba(255, 255, 255, 0.25);
+        border-color: rgba(255, 255, 255, 0.5);
+      }
+
+      &:disabled {
+        background: rgba(255, 255, 255, 0.05);
+        border-color: rgba(255, 255, 255, 0.1);
+        cursor: not-allowed;
+        opacity: 0.7;
+      }
+    }
+  }
+
+  .footer-links {
+    margin-top: 30px;
+    text-align: center;
+    font-size: 0.85em;
+    color: rgba(255, 255, 255, 0.6);
+
+    p {
+      margin: 0; // Remove default paragraph margin
+
+      .text-links {
+        color: var(--color-blue);
+        text-decoration: none;
+        font-weight: 500;
+        transition: color 0.3s ease;
+        margin-left: 5px; // Space between text and link
+
+        &:hover {
+          color: color.adjust(#1a73e8, $lightness: 10%); /* Lighten on hover */
+          text-decoration: underline;
+        }
+      }
+    }
+  }
+}
+
+/* Responsive Adjustments */
+@media (max-width: 768px) {
+  .register-page {
+    .wrapper {
+      padding: 30px;
+      margin: 20px auto;
+    }
+
+    .heading {
+      margin-bottom: 20px;
+      .text-large {
+        font-size: 2em;
+      }
+      .form-description {
+        font-size: 1em;
+      }
+    }
+
+    .register-form {
+      gap: 15px;
+      .input-group {
+        .input-field {
+          padding: 10px 12px;
+        }
+      }
+      .register-button {
+        padding: 12px 15px;
+        font-size: 1.1em;
+      }
+    }
+  }
+}
+
+@media (max-width: 480px) {
+  .register-page {
+    .wrapper {
+      padding: 20px;
+      border-radius: 12px;
+    }
+
+    .heading {
+      .text-large {
+        font-size: 1.8em;
+      }
+    }
+  }
+}

@@ -1,0 +1,560 @@
+/* src/App.scss */
+
+// Import the Sass color module
+@use "sass:color";
+
+// Variables for colors, spacing, etc.
+$primary-color: #3498db;
+$secondary-color: #2ecc71;
+$dark-text-color: #2c3e50;
+$medium-text-color: #666;
+$light-text-color: #ffffff;
+$background-light: #f8f9fa;
+$background-medium: #ecf0f1;
+$border-color: #e0e0e0;
+$shadow-light: rgba(0, 0, 0, 0.1);
+$shadow-medium: rgba(0, 0, 0, 0.2);
+
+// Mixins for common styles
+@mixin button-styles($bg-color, $hover-bg-color) {
+  background-color: $bg-color;
+  color: $light-text-color;
+  border: none;
+  border-radius: 5px;
+  padding: 10px 20px;
+  font-size: 1em;
+  cursor: pointer;
+  transition: background-color 0.3s ease;
+
+  &:hover {
+    background-color: $hover-bg-color;
+  }
+}
+
+@mixin arrow-button-styles {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  background-color: rgba(0, 0, 0, 0.5);
+  color: $light-text-color;
+  border: none;
+  border-radius: 50%;
+  width: 40px;
+  height: 40px;
+  font-size: 1.5em;
+  cursor: pointer;
+  z-index: 10;
+  transition: background-color 0.3s ease;
+
+  &:hover {
+    background-color: rgba(0, 0, 0, 0.7);
+  }
+}
+
+// Global Styles
+body {
+  margin: 0;
+  padding: 0;
+  font-family: 'Roboto', sans-serif;
+  color: #333;
+  overflow-x: hidden; // Prevent horizontal scroll on the whole page
+}
+
+.homepage {
+  margin: 0 auto;
+  padding: 0;
+  max-width: 1200px;
+  background-color: $background-light;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+// Header
+.header {
+  background-color: $dark-text-color;
+  color: $light-text-color;
+  padding: 20px 0;
+  text-align: center;
+  box-shadow: 0 2px 5px $shadow-light;
+
+  h1 {
+    margin: 0;
+    font-size: 2.8em;
+  }
+
+  p {
+    font-size: 1.2em;
+    margin-top: 10px;
+  }
+}
+
+// Section Styles
+.section {
+  padding: 50px 0;
+  text-align: center;
+  position: relative;
+  overflow: hidden;
+}
+
+.section-light-bg {
+  background-color: $background-light;
+}
+
+.section-medium-bg {
+  // background-color: $background-medium;
+}
+
+.section-blue-bg {
+  background-color: $primary-color;
+  color: $light-text-color;
+}
+
+.section-title {
+  color: $dark-text-color;
+  margin-bottom: 20px;
+  font-size: 2.2em;
+}
+
+.section-blue-bg .section-title {
+  color: $light-text-color; // Override title color for blue section
+}
+
+// Slider Container Styles
+.slider-container {
+  display: flex;
+  transition: transform 0.5s ease-in-out;
+}
+
+.slider-controls {
+  .prev-button {
+    @include arrow-button-styles;
+    left: 20px;
+  }
+
+  .next-button {
+    @include arrow-button-styles;
+    right: 20px;
+  }
+}
+
+// Slider Item (Single Item Slider)
+.slider-item {
+  flex: 0 0 100%;
+  box-sizing: border-box;
+  text-align: center;
+  background-color: $light-text-color;
+  border-radius: 10px;
+  box-shadow: 0 4px 12px $shadow-light;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  height: 500px;
+  position: relative;
+  cursor: pointer;
+
+  &::before {
+    content: "";
+    position: absolute;
+    display: block;
+    top: 0;
+    right: 0;
+    left: 0;
+    bottom: 0;
+    background-color: rgba(0, 0, 0, 0.2);
+  }
+
+  img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    border-radius: 8px;
+    
+  }
+
+  .info-slider{
+    position: absolute;
+    bottom: 40px;
+
+  h3 {
+    color: $light-text-color;
+    margin-bottom: 10px;
+    font-size: 1.8em;
+  }
+
+  p {
+        color: $light-text-color;
+    line-height: 1.6;
+    font-size: 1.1em;
+  }
+
+  button {
+    // FIX: Replaced darken() with color.adjust()
+    @include button-styles($primary-color, color.adjust($primary-color, $lightness: -10%));
+    margin-top: 15px;
+  }
+  }
+}
+
+// Course Card (Multi-Item Slider)
+.course-card-container {
+  display: flex;
+  justify-content: flex-start;
+  padding: 0 20px;
+  box-sizing: border-box;
+  // This width will be set dynamically in JS based on total items and visible items
+  // width: `calc(#{($total-items / $visible-items)} * 100%)`;
+}
+
+.course-card {
+  flex: 0 0 calc(25% - 15px); // Targeting 4 visible items (adjust if needed)
+  min-width: 200px;
+  max-width: 300px;
+  background-color: $light-text-color;
+  border: 1px solid $border-color;
+  border-radius: 10px;
+  overflow: hidden;
+  box-shadow: 0 2px 8px $shadow-light;
+  display: flex;
+  flex-direction: column;
+  min-height: 380px;
+  margin: 0 7.5px; // Adjusted margin for spacing with 4 items
+  box-sizing: border-box;
+
+  img {
+    width: 100%;
+    height: 180px;
+    object-fit: cover;
+  }
+
+  .card-content {
+    padding: 15px;
+    flex-grow: 1;
+    display: flex;
+    flex-direction: column;
+
+    h3 {
+      color: $dark-text-color;
+      margin-top: 0;
+      margin-bottom: 10px;
+      font-size: 1.3em;
+    }
+
+    p {
+      color: $medium-text-color;
+      font-size: 0.95em;
+      flex-grow: 1;
+    }
+
+    button {
+      // FIX: Replaced darken() with color.adjust()
+      @include button-styles($secondary-color, color.adjust($secondary-color, $lightness: -10%));
+      padding: 8px 15px;
+      font-size: 0.9em;
+      margin-top: 15px;
+      align-self: flex-start;
+    }
+  }
+}
+
+// Teacher Card (Multi-Item Slider)
+.teacher-card-container {
+  display: flex;
+  justify-content: flex-start;
+  padding: 0 20px;
+  box-sizing: border-box;
+}
+
+.teacher-card {
+  flex: 0 0 calc(33.333% - 20px); // 3 cards per view
+  min-width: 250px;
+  max-width: 300px;
+  background-color: $light-text-color;
+  border-radius: 10px;
+  box-shadow: 0 2px 8px $shadow-light;
+  text-align: center;
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  min-height: 300px;
+  margin: 0 10px; // Spacing between cards
+  box-sizing: border-box;
+
+  img {
+    width: 120px;
+    height: 120px;
+    border-radius: 50%;
+    object-fit: cover;
+    margin-bottom: 15px;
+    border: 3px solid $primary-color;
+  }
+
+  h3 {
+    color: $dark-text-color;
+    margin-bottom: 5px;
+  }
+
+  .expertise {
+    color: $primary-color;
+    font-size: 0.95em;
+    font-weight: bold;
+    margin-bottom: 10px;
+  }
+
+  p {
+    color: #777;
+    font-size: 0.9em;
+    line-height: 1.5;
+  }
+}
+
+// Contact Form Section
+.contact-form-section {
+  h2 {
+    margin-bottom: 20px;
+    font-size: 2.2em;
+  }
+
+  p {
+    margin-bottom: 30px;
+    font-size: 1.2em;
+    line-height: 1.5;
+  }
+
+  form {
+    display: flex;
+    flex-direction: column;
+    max-width: 500px;
+    margin: 0 auto;
+    gap: 15px;
+
+    input[type='text'],
+    input[type='email'],
+    input[type='tel'],
+    textarea {
+      padding: 12px;
+      border-radius: 5px;
+      border: 1px solid $light-text-color;
+      background-color: rgba(255, 255, 255, 0.9);
+      color: #333;
+      font-size: 1em;
+    }
+
+    textarea {
+      resize: vertical;
+      min-height: 100px; // A bit larger for better user experience
+    }
+
+    button[type='submit'] {
+      // FIX: Replaced darken() with color.adjust()
+      @include button-styles($secondary-color, color.adjust($secondary-color, $lightness: -10%));
+      padding: 15px 30px;
+      font-size: 1.2em;
+      font-weight: bold;
+      margin-top: 10px;
+    }
+  }
+}
+
+// Footer
+.footer {
+  background-color: $dark-text-color;
+  color: $light-text-color;
+  text-align: center;
+  padding: 20px 0;
+  margin-top: auto;
+
+  p {
+    margin: 0;
+  }
+}
+
+// Responsive adjustments for multi-item sliders
+@media (max-width: 992px) {
+  .course-card {
+    flex: 0 0 calc(33.333% - 20px); // Show 3 cards on medium screens
+  }
+  .teacher-card {
+    flex: 0 0 calc(50% - 20px); // Show 2 cards on medium screens
+  }
+}
+
+@media (max-width: 768px) {
+  .header {
+    h1 {
+      font-size: 2.2em;
+    }
+    p {
+      font-size: 1em;
+    }
+  }
+
+  .section {
+    padding: 30px 10px;
+  }
+
+  .section-title {
+    font-size: 1.8em;
+    margin-bottom: 30px;
+  }
+
+  .slider-item {
+    padding: 15px;
+    h3 {
+      font-size: 1.5em;
+    }
+    p {
+      font-size: 1em;
+    }
+    img {
+      height: 200px;
+    }
+  }
+
+  .course-card {
+    flex: 0 0 calc(50% - 15px); // Show 2 cards on small screens
+    min-height: 350px;
+    margin: 0 7.5px;
+  }
+
+  .teacher-card {
+    flex: 0 0 calc(100% - 20px); // Show 1 card on small screens
+    min-width: unset;
+    max-width: 350px; // Constrain width for single card display
+    margin: 0 auto 20px auto; // Center and add bottom margin
+  }
+
+  .slider-controls {
+    .prev-button,
+    .next-button {
+      width: 35px;
+      height: 35px;
+      font-size: 1.2em;
+    }
+  }
+}
+
+@media (max-width: 480px) {
+  .course-card {
+    flex: 0 0 calc(100% - 15px); // Show 1 card on very small screens
+    margin: 0 auto 15px auto; // Center and add bottom margin
+  }
+
+  .course-card-container,
+  .teacher-card-container {
+    padding: 0 10px; // Reduce padding for smaller screens
+  }
+}
+
+// Phần cho section Đăng ký tư vấn
+.contact-form-section-custom {
+  // Các style đã định nghĩa inline trong JSX sẽ được ưu tiên,
+  // nhưng đây là nơi để thêm các style phức tạp hoặc responsive.
+  padding: 40px; // Tăng padding bên trong section cho đẹp mắt
+
+  .contact-form-wrapper {
+    padding-right: 20px; // Thêm khoảng trống giữa form và ảnh trên desktop
+    @media (max-width: 767px) {
+      padding-right: 0; // Bỏ padding trên mobile
+      margin-bottom: 30px; // Khoảng cách dưới form trên mobile
+    }
+  }
+
+  .section-title-custom {
+    font-size: 1.8em; // Kích thước chữ lớn hơn cho tiêu đề
+    font-weight: bold;
+    color: #333;
+    margin-bottom: 25px; // Khoảng cách dưới tiêu đề
+    text-align: left; // Căn trái tiêu đề
+  }
+
+  .section-description-custom {
+    font-size: 1em;
+    color: #555;
+    margin-bottom: 30px; // Khoảng cách dưới mô tả
+    line-height: 1.6;
+    text-align: left; // Căn trái mô tả
+  }
+
+  .consultation-form {
+    display: flex;
+    flex-direction: column;
+    gap: 15px; // Khoảng cách giữa các input
+  }
+
+  .form-input,
+  .form-textarea,
+  .form-select {
+    padding: 12px 15px;
+    border: 1px solid #e0e0e0;
+    border-radius: 5px;
+    font-size: 1em;
+    width: 100%;
+    box-sizing: border-box;
+    background-color: #fff;
+
+    &:focus {
+      border-color: #dc2626; // Viền đỏ khi focus
+      outline: none;
+      box-shadow: 0 0 0 2px rgba(220, 38, 38, 0.2); // Box shadow nhẹ
+    }
+  }
+
+  .form-textarea {
+    resize: vertical; // Cho phép kéo giãn theo chiều dọc
+    min-height: 100px;
+  }
+
+  .submit-button-custom {
+    background-color: #dc2626; // Nền đỏ như ảnh
+    color: #ffffff; // Chữ trắng
+    border: none;
+    border-radius: 5px;
+    padding: 14px 20px;
+    font-size: 1.1em;
+    font-weight: bold;
+    cursor: pointer;
+    transition: background-color 0.3s ease;
+    text-transform: uppercase; // Chữ in hoa
+    width: 100%; // Chiếm hết chiều rộng
+
+    &:hover {
+      background-color: #b91c1c; // Đỏ sẫm hơn khi hover
+    }
+  }
+
+  .contact-image-wrapper {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100%; // Đảm bảo wrapper có chiều cao tương ứng với cột form
+    padding-left: 20px; // Khoảng trống giữa ảnh và form trên desktop
+
+    @media (max-width: 767px) {
+      padding-left: 0; // Bỏ padding trên mobile
+    }
+  }
+
+  .consultation-image {
+    max-width: 100%;
+    height: auto;
+    border-radius: 8px; // Bo góc ảnh nhẹ
+    box-shadow: 0 4px 10px rgba(0,0,0,0.1); // Shadow nhẹ cho ảnh
+  }
+}
+
+/* responsive for smaller screens */
+@media (max-width: 767px) {
+  .contact-form-section-custom {
+    padding: 20px; // Giảm padding tổng thể trên mobile
+  }
+  .contact-form-wrapper,
+  .contact-image-wrapper {
+    padding: 0; // Loại bỏ padding hai bên trên mobile để ảnh và form full width
+  }
+  .section-title-custom {
+    text-align: center; // Căn giữa tiêu đề trên mobile
+  }
+}

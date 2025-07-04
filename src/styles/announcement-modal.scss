@@ -1,0 +1,83 @@
+// src/styles/announcement-modal.scss
+
+.announcement-modal {
+  .ant-modal-content {
+    border-radius: 12px;
+    overflow: hidden; // Đảm bảo hình ảnh và nội dung không tràn ra ngoài border-radius
+    padding: 0; // Loại bỏ padding mặc định của content
+  }
+
+  .ant-modal-close-x {
+    // Để icon đóng nằm bên ngoài, bạn có thể chỉnh lại vị trí
+    position: absolute;
+    top: 15px;
+    right: 15px;
+    z-index: 1; // Đảm bảo icon nằm trên ảnh
+  }
+
+  .announcement-modal-content {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding-bottom: 30px; 
+    text-align: center;
+    background-color: #ffffff;
+
+    .modal-image-container {
+      width: 100%;
+      max-height: 250px;
+      overflow: hidden;
+      margin-bottom: 20px;
+      .ant-image {
+        width: 100%;
+        height: 100%;
+        object-fit: cover; // Đảm bảo ảnh được cắt để vừa vặn mà không bị méo
+      }
+    }
+
+    .modal-title {
+      font-size: 2em;
+      margin-bottom: 15px;
+      color: #333;
+      font-weight: 700;
+    }
+
+    .modal-description {
+      font-size: 1.1em;
+      color: #555;
+      line-height: 1.6;
+      margin-bottom: 30px;
+    }
+
+    .modal-close-button {
+      background-color: #1890ff; // Màu xanh dương Ant Design
+      border-color: #1890ff;
+      height: 45px;
+      font-size: 1.1em;
+      padding: 0 30px;
+      border-radius: 6px;
+
+      &:hover {
+        background-color: #40a9ff;
+        border-color: #40a9ff;
+      }
+    }
+  }
+
+  // Responsive adjustments
+  @media (max-width: 768px) {
+    width: 90% !important; // Trên mobile, modal rộng hơn
+    .announcement-modal-content {
+      padding: 20px;
+      .modal-title {
+        font-size: 1.5em;
+      }
+      .modal-description {
+        font-size: 0.95em;
+      }
+      .modal-image-container {
+        max-height: 180px;
+      }
+    }
+  }
+}

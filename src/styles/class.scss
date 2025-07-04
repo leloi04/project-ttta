@@ -1,0 +1,83 @@
+@use "variables" as *;
+
+.class-list-page {
+  background-color: $background-color-light;
+  min-height: 100vh;
+  padding: $spacing-xl;
+  @include flex-center;
+  align-items: flex-start;
+
+  .class-list-container {
+    max-width: 1000px;
+    width: 100%;
+    background-color: $background-color-card;
+    border-radius: $border-radius-lg;
+    @include card-shadow;
+    padding: $spacing-lg;
+
+    .class-cards-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+      gap: $spacing-lg;
+      margin-top: $spacing-lg;
+
+      .class-card {
+        border: 1px solid $border-color-base;
+        border-radius: $border-radius-base;
+        overflow: hidden;
+        transition: all 0.3s ease;
+        cursor: pointer;
+        background-color: $background-color-card;
+        box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+
+        &:hover {
+          transform: translateY(-5px);
+          box-shadow: 0 8px 24px rgba(0, 0, 0, 0.1);
+        }
+
+        .ant-card-head {
+          background-color: color.adjust($primary-color, $lightness: 45%);
+          border-bottom: 1px solid $border-color-base;
+          .ant-card-head-title {
+            font-weight: 600;
+            color: $text-color;
+          }
+        }
+
+        .ant-card-body {
+          padding: $spacing-md;
+          p {
+            margin-bottom: math.div($spacing-sm, 2);
+            color: $text-color-secondary;
+            font-size: 0.95rem;
+          }
+          .instructor {
+            font-weight: 500;
+            color: $primary-color;
+          }
+        }
+      }
+    }
+
+    .empty-state {
+      text-align: center;
+      padding: $spacing-xl 0;
+      color: $text-color-secondary;
+      .anticon {
+        font-size: 50px;
+        color: $border-color-base;
+        margin-bottom: $spacing-md;
+      }
+    }
+  }
+
+  @media (max-width: 767px) {
+    padding: $spacing-md;
+    .class-list-container {
+      padding: $spacing-md;
+      .class-cards-grid {
+        grid-template-columns: 1fr; // Single column on small screens
+      }
+    }
+  }
+}

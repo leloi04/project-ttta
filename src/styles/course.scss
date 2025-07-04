@@ -1,0 +1,246 @@
+/* General Layout & Colors */
+body {
+  font-family: 'Inter', sans-serif; 
+  background-color: #f0f2f5; 
+}
+
+.course-listing-layout .ant-layout-header {
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+  background-color: #ffffff;
+}
+
+.course-listing-layout .ant-layout-footer {
+  background-color: #1a202c;
+  color: #a0aec0;
+}
+
+.course-listing-layout .ant-layout-footer a {
+  color: #a0aec0;
+  transition: color 0.3s ease;
+}
+
+.course-listing-layout .ant-layout-footer a:hover {
+  color: #fff;
+}
+
+.navigation-detail-course {
+  width: 80%;
+
+  & > ul {
+    display: flex;
+    padding: 0;
+  }
+
+  & .navigation-item {
+    display: block;
+    font-size: 1.25em;
+    height: 45px;
+    background-color: #E1E9FD;
+    margin: 24px 8px 0 0;
+    text-align: center;
+    border-radius: 5px;
+    line-height: 45px;
+    text-decoration: none;
+    color: #000;
+    font-weight: 700;
+    text-transform: uppercase;
+  }
+
+  & .navigation-item:hover {
+    background-color: #1890ff;
+    color: #fff;
+  }
+}
+
+.body-detail-course{
+  & .title-detail-course {
+    text-transform: uppercase;
+    margin-top: 12px;
+    font-weight: 700;
+    color: #002D97;
+  }
+}
+
+.form-register-course {
+  background-color: #F5F7F8;
+
+  & .form-register-image {
+    background-repeat: no-repeat;
+    background-origin: inherit;
+    background-size: cover;
+  }
+
+  & .price {
+    margin: 16px 0;
+  }
+
+  & .button{
+    margin-bottom: 15px;
+    font-weight: 700; 
+    width: 100%;
+    border-radius: 8px;
+    background-color: #1890ff;
+    font-size: 1rem;
+    color: #fff;
+    padding: 24px 0;
+  }
+
+  & .button:hover {
+    background-color: #082645;
+  }
+}
+
+/* Hero/Banner Section */
+.hero-banner {
+  background: linear-gradient( #DC2626  0%,#fff 100%); /* Gradient xanh dương */
+  padding: 80px 20px;
+  margin-bottom: 40px;
+  color: #fff;
+  text-align: center;
+}
+
+.hero-banner .ant-typography-title {
+  color: #fff !important;
+  font-size: 3.5em;
+  font-weight: 800;
+  margin-bottom: 10px;
+}
+
+.hero-banner .ant-typography-paragraph {
+  color: rgba(255, 255, 255, 0.9);
+  font-size: 1.2em;
+  font-weight: 300;
+}
+
+/* Search & Filter Bar */
+.filter-bar .ant-input-search .ant-input-wrapper .ant-input {
+  border-radius: 8px;
+  height: 40px;
+}
+
+.filter-bar .ant-input-search .ant-input-group-addon .ant-btn {
+  border-radius: 0 8px 8px 0;
+  height: 40px;
+}
+
+.filter-bar .ant-select-selector {
+  border-radius: 8px !important;
+  height: 40px !important;
+  display: flex !important;
+  align-items: center !important;
+}
+
+/* Course Card */
+.course-card {
+  border-radius: 12px !important;
+  overflow: hidden;
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.08);
+  transition: transform 0.3s ease-in-out, box-shadow 0.3s ease-in-out;
+
+    &:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 12px 32px rgba(0, 0, 0, 0.15);
+    }
+
+  .ant-card-cover img {
+    height: 250px;
+    object-fit: cover;
+    border-bottom: 1px solid #f0f0f0;
+  }
+
+  .ant-card-body {
+    padding: 20px;
+    background-color: #F5F7F8;
+  }
+
+  .ant-card-meta-title {
+    font-size: 1.2em; /* Tên khóa học lớn hơn */
+    font-weight: 700;
+    display: -webkit-box; 
+    -webkit-box-orient: vertical; 
+    -webkit-line-clamp: 1; 
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: normal; 
+  }
+
+  .ant-card-meta-description {
+    margin-top: 5px;
+  }
+
+  .card-button {
+    height: 45px;
+    width: 100%;
+    background-color: #1890ff;
+    color: #fff;
+    font-weight: 700;
+    border-radius: 16px;
+  }
+
+  .card-description{
+    min-height: 45px;
+    font-size: 1.05rem;
+    display: -webkit-box; 
+    -webkit-box-orient: vertical; 
+    -webkit-line-clamp: 2; 
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: normal; 
+  }
+}
+
+.course-card .ant-rate {
+  font-size: 16px;
+  color: #ffc107; /* Màu vàng sao nổi bật */
+}
+
+/* Giá */
+.course-price-old {
+  color: #888;
+  text-decoration: line-through;
+  font-size: 0.9em;
+  margin-right: 5px;
+}
+
+.course-price-current {
+  font-size: 1.4em; /* Giá hiện tại lớn hơn */
+  font-weight: 700;
+  color: #1890ff; /* Màu xanh Ant Design primary */
+}
+
+
+/* Pagination */
+.ant-pagination {
+  margin-top: 40px;
+}
+.ant-pagination-item-active {
+  border-color: #1890ff !important;
+  background-color: #e6f7ff !important;
+}
+.ant-pagination-item-active a {
+  color: #1890ff !important;
+}
+
+/* No Courses Found */
+.no-courses-found {
+  padding: 80px 0;
+  background-color: #f9f9f9;
+  border-radius: 8px;
+  margin-top: 40px;
+  color: #555;
+}
+
+.no-courses-found .ant-typography-title {
+  color: #777 !important;
+}
+
+.enroll-button {
+  width: 100%;
+  padding: 18px 0;
+  margin-top: 8px;
+}
+
+.course-pagination {
+  margin-bottom: 40px;
+  justify-content: center;
+}

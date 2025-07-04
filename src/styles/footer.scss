@@ -1,0 +1,124 @@
+// src/components/AppFooter.scss
+
+.app-footer {
+  // Thay đổi dòng này:
+  background-color: #dc2626; // Màu nền đỏ tươi
+  color: #ffffff; // Giữ màu chữ trắng để tương phản tốt với nền đỏ
+  padding: 40px 20px;
+  font-size: 14px;
+  margin-top: 80px;
+
+  .app-footer-container {
+    max-width: 1200px;
+    margin: 0 auto;
+  }
+
+  .footer-section {
+    margin-bottom: 20px;
+  }
+
+  .footer-logo {
+    height: 30px;
+    width: 30px;
+    border-radius: 50%;
+    object-fit: cover;
+    margin-right: 12px;
+  }
+
+  .footer-title {
+    color: #ffffff; // Tiêu đề vẫn trắng để nổi bật
+    margin-bottom: 15px !important;
+    font-size: 1.2em !important;
+    font-weight: 600;
+  }
+
+  .ant-typography {
+    color: #f0f0f0; // Màu chữ thứ cấp nhẹ nhàng hơn, nhưng vẫn sáng
+    line-height: 1.8;
+  }
+
+  .footer-social-links {
+    margin-top: 20px;
+    .social-icon {
+      display: inline-block;
+      font-size: 24px;
+      color: #ffffff; // Icon màu trắng
+      margin-right: 15px;
+      transition: color 0.3s ease;
+
+      &:hover {
+        color: #ffcc00; // Có thể đổi màu hover thành vàng để tạo điểm nhấn
+      }
+    }
+  }
+
+  .footer-links {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+
+    li {
+      margin-bottom: 10px;
+
+      &:last-child {
+        margin-bottom: 0;
+      }
+    }
+
+    .ant-typography {
+      color: #f0f0f0; // Link màu trắng
+      transition: color 0.3s ease;
+
+      &:hover {
+        color: #ffcc00; // Màu vàng khi hover
+        text-decoration: underline;
+      }
+    }
+  }
+
+  .contact-info .ant-typography {
+    display: flex;
+    align-items: flex-start;
+    gap: 8px;
+  }
+
+  .footer-divider.ant-divider {
+    background-color: rgba(255, 255, 255, 0.2); // Đường phân cách trắng nhẹ
+    margin: 30px 0;
+  }
+
+  .footer-bottom {
+    text-align: center;
+    .ant-typography {
+      color: #e0e0e0; // Màu chữ bản quyền
+      font-size: 0.85em;
+      margin: 5px 0;
+      display: block;
+    }
+  }
+
+  /* Responsive adjustments */
+  @media (max-width: 768px) {
+    text-align: center;
+    .footer-section {
+      &:not(:last-child) {
+        margin-bottom: 30px;
+      }
+    }
+    .footer-logo {
+      margin-left: auto;
+      margin-right: auto;
+    }
+    .footer-social-links {
+      display: flex;
+      justify-content: center;
+      margin-top: 15px;
+    }
+    .footer-links {
+      text-align: center;
+    }
+    .contact-info .ant-typography {
+      justify-content: center;
+    }
+  }
+}

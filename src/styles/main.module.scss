@@ -1,0 +1,459 @@
+/* src/styles/main.module.scss */
+
+// 1. @use rules must come first
+@use "sass:color";
+
+// 2. Then @import rules (like for Google Fonts)
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Roboto:wght@300;400;500;700&display=swap');
+
+
+// --- Color Palette ---
+$primary-color: #007bff; // A vibrant blue for main actions/branding
+$secondary-color: #28a745; // Green for success/positive
+$accent-color: #ffc107; // Yellow for warnings/info
+$danger-color: #dc3545; // Red for errors/canceled
+$text-dark: #343a40; // Dark text
+$text-light: #6c757d; // Lighter text for descriptions
+$background-light: #f8f9fa; // Light background
+$card-background: #ffffff; // Card background
+$border-color: #e9ecef; // Light border color
+$shadow-light: rgba(0, 0, 0, 0.08); // Subtle shadow
+
+// --- Typography ---
+$font-family-primary: 'Poppins', sans-serif;
+$font-family-secondary: 'Roboto', sans-serif;
+$font-size-base: 16px;
+
+// --- Mixins for common styles ---
+@mixin card-style {
+  background-color: $card-background;
+  border-radius: 12px;
+  box-shadow: 0 4px 20px $shadow-light;
+  padding: 30px;
+  transition: all 0.3s ease-in-out;
+}
+
+@mixin flex-center {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+// --- General Body Styles ---
+// Đảm bảo html và body chiếm toàn bộ chiều cao và có thể cuộn
+html, body {
+  margin: 0;
+  padding: 0;
+  overflow-x: hidden; // Ngăn cuộn ngang không mong muốn
+}
+
+body {
+  font-family: $font-family-primary;
+  background-color: $background-light;
+  color: $text-dark;
+  line-height: 1.6;
+  display: flex; // Đảm bảo body là flex container
+  flex-direction: column; // Để các phần tử bên trong xếp chồng lên nhau
+}
+
+
+// --- Schedule Page Layout ---
+.schedule-page {
+  display: flex;
+  flex-direction: column;
+  flex-grow: 1; // Quan trọng: Cho phép schedule-page chiếm hết không gian còn lại
+  min-height: 100vh; // Giữ min-height 100vh để đảm bảo nó luôn chiếm ít nhất toàn bộ chiều cao của viewport
+                      // Nếu nội dung vượt quá 100vh, trang sẽ tự động cuộn.
+  padding: 20px;
+  max-width: 1400px;
+  margin: 0 auto; // Center the page content
+  gap: 20px; // Space between header and content-wrapper
+
+  @media (max-width: 768px) {
+    padding: 15px;
+    gap: 15px;
+  }
+}
+
+// --- Header Section ---
+.header {
+  @include card-style; // Apply card styling to header
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+
+  h2 {
+    font-family: $font-family-secondary;
+    font-size: 2.2em;
+    font-weight: 700;
+    color: $primary-color;
+    margin-bottom: 0; // Reset margin
+    display: flex;
+    align-items: center;
+    gap: 10px;
+
+    .anticon {
+      font-size: 0.9em;
+    }
+
+    @media (max-width: 768px) {
+      font-size: 1.8em;
+    }
+  }
+
+  .ant-select {
+    width: 150px !important; // Adjust select width
+    .ant-select-selector {
+      border-radius: 8px !important;
+      border-color: $border-color !important;
+      box-shadow: none !important;
+    }
+  }
+
+  // Info list for classes (total sessions, absent)
+  ul.info-list { // Added .info-list class
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    background-color: color.adjust($background-light, $lightness: 2%);
+    border-radius: 8px;
+    padding: 15px 20px;
+    border: 1px solid $border-color;
+
+    li {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 8px 0;
+      border-bottom: 1px dashed color.adjust($border-color, $lightness: 5%);
+      font-size: 0.95em;
+      color: $text-dark;
+
+      &:last-child {
+        border-bottom: none;
+        padding-bottom: 0;
+      }
+      &:first-child {
+        padding-top: 0;
+      }
+
+      span:first-child {
+        font-weight: 500;
+      }
+      span:last-child {
+        color: $text-light;
+      }
+    }
+  }
+}
+
+// --- Main Content Wrapper (Calendar + Event Details) ---
+.content-wrapper {
+  display: grid;
+  grid-template-columns: 2fr 1fr; // Calendar takes 2/3, details 1/3
+  gap: 20px;
+  flex-grow: 1; // Allows it to take available vertical space
+  overflow: hidden; // Important for containing child scrolls if flex-grow children have content overflowing
+
+  @media (max-width: 992px) {
+    grid-template-columns: 1fr; // Stack columns on smaller screens
+    gap: 20px;
+  }
+}
+
+// --- Calendar Container ---
+.calendar-container {
+  @include card-style; // Apply card styling
+  padding: 20px; // Adjust padding for calendar specific needs
+
+  .ant-picker-calendar {
+    width: 100%;
+    .ant-picker-panel {
+      border: none; // Remove default Ant Design border
+    }
+
+    // Custom header styling for calendar
+    .ant-picker-calendar-header {
+      padding: 10px 0;
+      margin-bottom: 15px; // Space below header
+      .ant-picker-calendar-mode-switch {
+        border-radius: 8px;
+        background-color: $background-light;
+        .ant-radio-button-wrapper {
+          border-radius: 88px;
+          &:hover {
+            color: $primary-color;
+          }
+          &.ant-radio-button-wrapper-checked {
+            background-color: $primary-color;
+            border-color: $primary-color;
+            color: $card-background;
+            &:hover {
+              color: $card-background;
+            }
+          }
+        }
+      }
+      .ant-picker-calendar-year-select,
+      .ant-picker-calendar-month-select {
+        .ant-select-selector {
+          border-radius: 8px;
+          border-color: $border-color;
+          box-shadow: none;
+          &:hover {
+            border-color: $primary-color;
+          }
+        }
+      }
+    }
+
+    // Day cells
+    .ant-picker-cell {
+      .ant-picker-cell-inner {
+        min-height: 80px; // Give more space for events
+        border-radius: 8px;
+        padding: 8px;
+        transition: all 0.2s ease-in-out;
+
+        &:hover {
+          background-color: color.adjust($primary-color, $lightness: 45%);
+        }
+      }
+      &.ant-picker-cell-selected .ant-picker-cell-inner,
+      &.ant-picker-cell-active .ant-picker-cell-inner {
+        background-color: $primary-color;
+        color: $card-background;
+        .ant-picker-calendar-date-value {
+          color: $card-background;
+        }
+        .events {
+          li {
+            .ant-badge-status-text {
+              color: rgba($card-background, 0.9); // Make badge text visible on primary bg
+            }
+          }
+        }
+      }
+      &.ant-picker-cell-today .ant-picker-cell-inner {
+        &::before {
+          border-color: $primary-color; // Highlight today's date
+        }
+      }
+    }
+
+    // Event list within day cells
+    .events {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      font-size: 0.8em; // Smaller font for events in cells
+
+      li {
+        white-space: nowrap; // Prevent text wrapping
+        overflow: hidden;
+        text-overflow: ellipsis; // Add ellipsis for overflow
+        margin-bottom: 2px;
+
+        .ant-badge-status {
+          top: -1px; // Adjust badge position
+        }
+        .ant-badge-status-text {
+          color: $text-dark;
+        }
+      }
+    }
+  }
+}
+
+// --- Event Details Card ---
+.event-details-card {
+  @include card-style; // Apply card styling
+  display: flex;
+  flex-direction: column;
+  flex-grow: 1; // Allow it to fill available vertical space in the grid column
+  min-height: 200px; // Ensure a minimum height for the card
+  overflow: hidden; // Important: Make sure content within this flex container scrolls
+
+  h3 {
+    font-family: $font-family-secondary;
+    font-size: 1.8em;
+    font-weight: 600;
+    color: $primary-color;
+    margin-bottom: 0;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 20px;
+  }
+
+  .event-list {
+    display: flex;
+    flex-direction: column;
+    gap: 15px; // Space between individual event items
+    overflow-y: auto; // This makes the list scrollable if content overflows
+    padding-right: 5px; // Add some padding for the scrollbar, if it appears
+    flex-grow: 1; // Allow the event list to grow and push the empty state down
+  }
+
+  .event-item {
+    border: 1px solid $border-color;
+    border-left: 5px solid; // Dynamic border color based on event type
+    border-radius: 8px;
+    padding: 15px;
+    background-color: color.adjust($background-light, $lightness: 2%);
+    transition: transform 0.2s ease-in-out, box-shadow 0.2s ease-in-out;
+
+    &:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 6px 15px $shadow-light;
+    }
+
+    h4 {
+      font-family: $font-family-primary;
+      font-size: 1.1em;
+      font-weight: 600;
+      margin-top: 0;
+      margin-bottom: 5px;
+      color: $text-dark;
+    }
+
+    .event-time {
+      font-size: 0.9em;
+      color: $primary-color; // Highlight time
+      font-weight: 500;
+      margin-bottom: 10px;
+    }
+
+    p {
+      font-size: 0.9em;
+      color: $text-light;
+      margin-bottom: 0;
+    }
+
+    // Type-specific colors for the left border
+    &.success {
+      border-left-color: $secondary-color; // Green for success
+    }
+    &.error {
+      border-left-color: $danger-color; // Red for canceled/error
+    }
+    &.warning {
+      border-left-color: $accent-color; // Yellow for warning
+    }
+    &.default {
+      border-left-color: $text-light; // Grey for default
+    }
+    &.processing {
+      border-left-color: $primary-color; // Blue for processing
+    }
+  }
+
+
+  .empty-state {
+    @include flex-center;
+    flex-direction: column; // To stack image and description vertically
+    flex-grow: 1; // Allow empty state to take up remaining space
+    padding: 20px; // Add some padding
+    margin-top: auto;
+    .ant-empty-image {
+      margin-top: 30px;
+      svg {
+        max-width: 150px; // Adjust empty image size
+        height: auto;
+      }
+    }
+    .ant-empty-description {
+      font-size: 1.1em;
+      color: $text-light;
+    }
+  }
+}
+
+// --- Ant Design Overrides (General) ---
+// These are essential for Ant Design components to blend with your theme
+.ant-notification-notice {
+  border-radius: 10px !important;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1) !important;
+  .ant-notification-notice-message {
+    font-weight: 600;
+    color: $text-dark;
+  }
+  .ant-notification-notice-description {
+    color: $text-light;
+  }
+  .ant-notification-notice-icon {
+    color: $primary-color; // Default icon color for notifications
+  }
+  &.ant-notification-notice-info {
+    .ant-notification-notice-icon {
+      color: $primary-color;
+    }
+  }
+  &.ant-notification-notice-success {
+    .ant-notification-notice-icon {
+      color: $secondary-color;
+    }
+  }
+  &.ant-notification-notice-error {
+    .ant-notification-notice-icon {
+      color: $danger-color;
+    }
+  }
+  &.ant-notification-notice-warning {
+    .ant-notification-notice-icon {
+      color: $accent-color;
+    }
+  }
+}
+
+// Responsive adjustments
+@media (max-width: 768px) {
+  .schedule-page {
+    padding: 15px;
+  }
+
+  .header {
+    h2 {
+      font-size: 1.8em;
+      flex-direction: column;
+      align-items: flex-start;
+    }
+    ul {
+      li {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 5px;
+      }
+    }
+  }
+
+  .calendar-container {
+    padding: 15px;
+    .ant-picker-calendar .ant-picker-cell .ant-picker-cell-inner {
+      min-height: 60px; // Smaller height for mobile calendar cells
+    }
+    .ant-picker-calendar-header {
+      flex-wrap: wrap;
+      gap: 10px;
+      justify-content: center;
+      .ant-picker-calendar-mode-switch {
+        width: 100%;
+        .ant-radio-button-wrapper {
+          width: 50%; // Make buttons take half width
+          text-align: center;
+        }
+      }
+      .ant-picker-calendar-year-select,
+      .ant-picker-calendar-month-select {
+        width: calc(50% - 5px); // Adjust select widths
+      }
+    }
+  }
+
+  .event-details-card {
+    padding: 20px;
+    h3 {
+      font-size: 1.5em;
+    }
+  }
+}

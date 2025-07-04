@@ -1,0 +1,176 @@
+/* src/styles/salary-page.scss */
+
+.salary-page-layout {
+  min-height: 100vh;
+  background-color: #f8f9fa; // Nền nhẹ nhàng
+}
+
+.salary-page-content.container {
+  max-width: 1400px; // Mở rộng max-width để chứa bảng lớn
+  margin: 0 auto;
+  padding: 40px 20px;
+
+  @media (max-width: 768px) {
+    padding: 20px 15px;
+  }
+}
+
+.page-title {
+  text-align: center;
+  font-size: 2.8em;
+  color: #333;
+  margin-bottom: 10px;
+  font-weight: 700;
+
+  i {
+    color: #28a745; // Màu xanh lá cho icon tiền
+  }
+
+  @media (max-width: 768px) {
+    font-size: 2em;
+  }
+}
+
+.page-description {
+  text-align: center;
+  font-size: 1.1em;
+  color: #666;
+  margin-bottom: 40px;
+  display: block; // Để đảm bảo nó xuống dòng
+}
+
+.shadow-effect {
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.08);
+  border-radius: 8px;
+}
+
+/* Salary Summary Card */
+.salary-summary-card {
+  margin-bottom: 30px;
+  padding: 20px;
+  background-color: #ffffff;
+
+  .ant-card-body {
+    padding: 24px; // Default padding của Ant Card
+    display: flex;
+    flex-direction: column;
+    gap: 20px; // Khoảng cách giữa các nhóm filter và total box
+  }
+
+  .ant-flex { // Áp dụng cho Flex của Ant Design
+    flex-wrap: wrap; // Cho phép xuống dòng trên màn hình nhỏ
+    gap: 16px; // Khoảng cách giữa các item trong flex
+    justify-content: center; // Căn giữa các filter trên mobile
+    @media (min-width: 768px) {
+      justify-content: space-between; // Giãn đều trên desktop
+    }
+  }
+
+  .filter-group {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+
+    .ant-typography {
+      font-size: 1em;
+      color: #555;
+      white-space: nowrap; // Ngăn không cho chữ "Giáo viên:" hay "Chọn tháng:" xuống dòng
+    }
+
+    .ant-select,
+    .ant-picker {
+      min-width: 150px; // Đảm bảo đủ rộng
+      width: auto; // Tự động điều chỉnh chiều rộng
+      @media (max-width: 576px) {
+        width: 100%; // Chiếm hết chiều rộng trên mobile rất nhỏ
+      }
+    }
+  }
+
+  .reset-button {
+    background-color: #e9ecef;
+    border-color: #e9ecef;
+    color: #333;
+    &:hover {
+      background-color: #dae0e5;
+      border-color: #dae0e5;
+    }
+  }
+
+  .salary-total-box {
+    margin-top: 20px;
+    padding: 20px;
+    background-color: #e6ffed; // Nền xanh nhạt cho tổng lương
+    border: 1px solid #b7eb8f; // Viền xanh
+    border-radius: 6px;
+    display: flex;
+    justify-content: center;
+    align-items: baseline;
+    gap: 15px; // Khoảng cách giữa label và số tiền
+
+    .total-label {
+      font-size: 1.4em;
+      font-weight: 600;
+      color: #2f54eb; // Màu xanh đậm
+      @media (max-width: 576px) {
+        font-size: 1.2em;
+      }
+    }
+
+    .total-amount {
+      font-size: 1.8em;
+      font-weight: 700;
+      color: #1890ff; // Màu xanh dương nổi bật
+      @media (max-width: 576px) {
+        font-size: 1.5em;
+      }
+    }
+  }
+}
+
+/* Session Table Card */
+.session-table-card {
+  background-color: #ffffff;
+  .ant-card-head {
+    background-color: #f0f2f5;
+    border-bottom: 1px solid #e0e0e0;
+    font-weight: 600;
+  }
+  .ant-table-wrapper {
+    overflow-x: auto; // Cho phép cuộn ngang nếu bảng lớn hơn màn hình
+  }
+  .ant-table {
+    border-radius: 8px;
+    overflow: hidden; // Đảm bảo bo góc cho bảng
+  }
+  .ant-table-thead > tr > th {
+    background-color: #e6f7ff; // Nền đầu bảng
+    color: #0056b3;
+    font-weight: 600;
+  }
+  .ant-tag {
+    font-weight: 500;
+  }
+  .ant-table-placeholder .ant-empty-description {
+    color: #999;
+  }
+}
+
+/* Responsive Table */
+@media (max-width: 768px) {
+  .session-table-card .ant-table-wrapper {
+    .ant-table {
+      // Đặt các cột quan trọng nhất ở đầu và giảm chiều rộng các cột khác
+      .ant-table-cell {
+        padding: 8px; // Giảm padding cell
+        font-size: 0.85em; // Giảm font size
+      }
+      .ant-table-thead > tr > th {
+        font-size: 0.9em;
+      }
+      .ant-table-column-title {
+        white-space: nowrap; // Ngăn tiêu đề cột xuống dòng
+      }
+    }
+  }
+}

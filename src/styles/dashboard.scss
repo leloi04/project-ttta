@@ -1,0 +1,263 @@
+/* src/styles/dashboard.scss */
+@use 'variables' as *;
+@use 'sass:color';
+
+.dashboard-layout {
+  min-height: 100vh;
+  background-color: $background-light;
+
+  .dashboard-content {
+    padding: $spacing-xl $spacing-lg; // Padding for the main content area
+    max-width: 1400px; // Slightly wider for dashboards
+    margin: 0 auto;
+
+    .dashboard-title {
+      color: $text-dark;
+      font-family: $font-family-secondary;
+      margin-bottom: $spacing-lg;
+      text-align: center;
+      padding-top: $spacing-lg; // Space from top
+    }
+
+    .dashboard-filters {
+      background-color: $card-background;
+      border-radius: $border-radius-md;
+      padding: $spacing-lg;
+      margin-bottom: $spacing-xl;
+      box-shadow: $box-shadow-sm;
+
+      .ant-radio-group {
+        .ant-radio-button-wrapper {
+          border-radius: $border-radius-xs;
+          border-color: $border-color;
+          color: $text-dark;
+          &:hover {
+            color: $primary-color;
+          }
+          &.ant-radio-button-wrapper-checked {
+            background-color: $primary-color;
+            border-color: $primary-color;
+            color: #fff;
+            &:hover {
+              background-color: color.adjust($primary-color, $lightness: -10%);
+              border-color: color.adjust($primary-color, $lightness: -10%);
+              color: #fff;
+            }
+          }
+        }
+      }
+
+      .ant-picker-range {
+        border-radius: $border-radius-xs;
+        border-color: $border-color;
+        height: 40px; // Consistent height
+        &:hover {
+          border-color: $primary-color;
+        }
+      }
+
+      .ant-btn-primary {
+        background-color: $primary-color;
+        border-color: $primary-color;
+        border-radius: $border-radius-xs;
+        height: 40px;
+        font-weight: 600;
+        &:hover {
+          background-color: color.adjust($primary-color, $lightness: -10%);
+          border-color: color.adjust($primary-color, $lightness: -10%);
+        }
+      }
+    }
+
+    .summary-card {
+      border-radius: $border-radius-md;
+      padding: $spacing-md $spacing-lg; // Adjusted padding
+      background-color: $card-background;
+      box-shadow: $box-shadow-sm;
+      height: 100%; // Ensure cards in a row have same height
+
+      .card-label {
+        color: $text-light;
+        font-size: 0.9em;
+        margin-bottom: $spacing-xxs;
+        display: block;
+      }
+      .card-value {
+        color: $text-dark;
+        font-family: $font-family-secondary;
+        font-size: 1.8em; // Larger numbers
+        font-weight: 700;
+        line-height: 1.2;
+        margin-bottom: 0; // Remove default margin
+      }
+      .card-icon {
+        font-size: 3.5em; // Large icon
+        opacity: 0.2;
+      }
+
+      // Specific colors for each card
+      &.projected {
+        .card-icon { color: $primary-color; }
+        .card-value { color: $primary-color; }
+      }
+      &.collected {
+        .card-icon { color: $secondary-color; }
+        .card-value { color: $secondary-color; }
+      }
+      &.paid-teacher {
+        .card-icon { color: $accent-color; }
+        .card-value { color: $accent-color; }
+      }
+      &.net-revenue {
+        .card-icon { color: $info-color; }
+        .card-value { color: $info-color; }
+      }
+    }
+
+    .chart-card, .detailed-table-card {
+      background-color: $card-background;
+      border-radius: $border-radius-md;
+      box-shadow: $box-shadow-sm;
+      padding: $spacing-lg; // Padding for the card content
+
+      .ant-card-head {
+        border-bottom: 1px solid $border-color;
+        margin-bottom: $spacing-md;
+        .ant-card-head-title {
+            font-family: $font-family-secondary;
+            font-weight: 700;
+            color: $text-dark;
+            font-size: 1.2em;
+            svg {
+                margin-right: $spacing-xs;
+                color: $primary-color;
+            }
+        }
+      }
+      .ant-card-body {
+        padding: $spacing-md; // Padding inside the body of the card
+      }
+    }
+
+    .recharts-wrapper {
+        margin: auto; // Center charts
+    }
+
+    .detailed-table-card {
+        .ant-table-wrapper {
+            .ant-table-container {
+                border-radius: $border-radius-xs;
+                border: 1px solid $border-color;
+            }
+            .ant-table-thead > tr > th {
+                background-color: $background-light; // Header background
+                color: $text-dark;
+                font-weight: 600;
+            }
+            .ant-table-tbody > tr > td {
+                color: $text-dark;
+            }
+            .ant-table-tbody > tr:hover > td {
+                background-color: rgba($primary-color, 0.05); // Subtle hover effect
+            }
+            .ant-tag {
+                font-weight: 500;
+                padding: 4px 8px;
+                border-radius: $border-radius-xs;
+            }
+        }
+    }
+
+    .empty-dashboard-data {
+        padding: $spacing-xxl * 2;
+        text-align: center;
+        background-color: $card-background;
+        border-radius: $border-radius-lg;
+        margin-top: $spacing-xl;
+        border: 1px dashed $border-color;
+
+        .ant-empty-description {
+            .ant-typography {
+                color: $text-light;
+            }
+        }
+        .ant-btn-primary {
+            margin-top: $spacing-lg;
+            background-color: $primary-color;
+            border-color: $primary-color;
+            padding: $spacing-sm $spacing-xl;
+            height: auto;
+            border-radius: $border-radius-xs;
+            font-size: 1em;
+            &:hover {
+                background-color: color.adjust($primary-color, $lightness: -10%);
+                border-color: color.adjust($primary-color, $lightness: -10%);
+            }
+        }
+    }
+  }
+}
+
+// --- Responsive Adjustments ---
+@media (max-width: 991px) {
+  .dashboard-layout {
+    .dashboard-content {
+      padding: $spacing-lg $spacing-md; // Adjust padding for tablets
+    }
+    .summary-card {
+        padding: $spacing-md;
+        .card-value {
+            font-size: 1.5em;
+        }
+        .card-icon {
+            font-size: 3em;
+        }
+    }
+  }
+}
+
+@media (max-width: 767px) {
+  .dashboard-layout {
+    .dashboard-content {
+      padding: $spacing-md $spacing-sm; // Adjust padding for mobile
+    }
+    .dashboard-title {
+        font-size: 1.8em;
+    }
+    .dashboard-filters {
+        padding: $spacing-md;
+        .ant-space {
+            flex-direction: column; // Stack elements
+            align-items: flex-start;
+        }
+        .ant-radio-group {
+            width: 100%;
+            .ant-radio-button-wrapper {
+                width: 50%; // Make buttons fill half width
+                text-align: center;
+            }
+        }
+        .ant-picker-range {
+            width: 100%;
+        }
+        .ant-btn {
+            width: 100%;
+        }
+    }
+    .summary-card {
+        .card-value {
+            font-size: 1.3em;
+        }
+        .card-icon {
+            font-size: 2.5em;
+        }
+    }
+    .chart-card {
+        .ant-card-head {
+            .ant-card-head-title {
+                font-size: 1em;
+            }
+        }
+    }
+  }
+}

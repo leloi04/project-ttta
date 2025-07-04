@@ -1,0 +1,131 @@
+// src/styles/attendance.module.scss
+
+// Import built-in Sass modules
+@use "sass:color"; // Add this if you use color functions here
+@use "sass:math";  // Add this if you use math functions here
+
+// Import variables from a partial file
+@use "variables" as *;
+
+// ===================================
+// 2. Mixins (if you want to keep them local or import from a shared file)
+// ===================================
+@mixin card-shadow {
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+  transition: transform 0.2s ease-in-out;
+  &:hover {
+    transform: translateY(-3px);
+  }
+}
+
+.attendance-page {
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+
+  .attendance-container {
+    width: 100%;
+    background-color: $background-color-card;
+    // Fix: Using $border-radius-lg which is now imported
+    border-radius: $border-radius-lg;
+    padding: $spacing-lg;
+
+    .header {
+      text-align: center;
+      margin-bottom: $spacing-xl;
+      h2 {
+        color: $text-color;
+        font-weight: 700;
+        font-size: 2rem;
+        margin-bottom: $spacing-sm;
+        .anticon {
+          margin-right: $spacing-sm;
+          color: $primary-color;
+        }
+      }
+      p {
+        color: $text-color-secondary;
+        font-size: 1rem;
+      }
+    }
+
+    .ant-table-thead > tr > th {
+      // Corrected lighten() to color.adjust()
+      background-color: color.adjust($primary-color, $lightness: 45%) !important;
+      color: $text-color !important;
+      font-weight: 600 !important;
+    }
+
+    .student-info {
+      display: flex;
+      align-items: center;
+
+      img {
+        width: 40px;
+        height: 40px;
+        border-radius: 50%;
+        margin-right: $spacing-md;
+        object-fit: cover;
+        border: 1px solid $border-color-base;
+      }
+
+      .student-details {
+        display: flex;
+        flex-direction: column;
+
+        .student-name {
+          font-weight: 500;
+          color: $text-color;
+        }
+
+        .student-code {
+          font-size: 0.85em;
+          color: $text-color-secondary;
+        }
+      }
+    }
+
+    .status-select {
+      .ant-radio-button-wrapper {
+        border-radius: $border-radius-base;
+        &:first-child { border-top-left-radius: $border-radius-base; border-bottom-left-radius: $border-radius-base; }
+        &:last-child { border-top-right-radius: $border-radius-base; border-bottom-right-radius: $border-radius-base; }
+      }
+      .ant-radio-button-wrapper-checked {
+        background-color: $primary-color;
+        border-color: $primary-color;
+        color: white;
+        &:hover {
+          color: white !important;
+        }
+      }
+    }
+
+    .reason-input {
+      margin-top: $spacing-sm;
+    }
+
+    .submit-button-container {
+      text-align: right;
+      margin-top: $spacing-lg;
+
+      .ant-btn {
+        height: 45px;
+        padding: 0 $spacing-lg;
+        font-size: 1.1rem;
+      }
+    }
+  }
+
+  @media (max-width: 767px) {
+    padding: $spacing-md;
+    .attendance-container {
+      padding: $spacing-md;
+      .header {
+        h2 {
+          font-size: 1.6rem;
+        }
+      }
+    }
+  }
+}

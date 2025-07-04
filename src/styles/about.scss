@@ -1,0 +1,386 @@
+/* src/styles/about-us.scss */
+
+.about-us-layout {
+  min-height: 100vh;
+  background-color: #f8f9fa; // Nền nhẹ nhàng cho toàn trang
+}
+
+.about-us-content.container {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 20px;
+}
+
+.common-padding {
+  padding: 60px 20px; // Padding cho các section chung
+  text-align: center; // Căn giữa nội dung cho các section này
+}
+
+.section-heading {
+  font-size: 2.5em;
+  font-weight: 700;
+  color: #333;
+  margin-bottom: 10px;
+}
+
+.section-subheading {
+  font-size: 1.2em;
+  color: #666;
+  margin-bottom: 40px;
+  display: block; // Để đảm bảo nó xuống dòng
+}
+
+.highlight-text {
+  color: #dc2626; // Màu đỏ đặc trưng của trung tâm
+}
+
+.shadow-effect {
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.08); // Hiệu ứng đổ bóng nhẹ
+  border-radius: 8px;
+  overflow: hidden; // Đảm bảo hình ảnh bên trong cũng bo góc
+}
+
+.section-divider.ant-divider {
+  border-color: #e0e0e0;
+  margin: 40px 0;
+}
+
+/* --- 1. Hero Section --- */
+.about-hero-section {
+  padding: 80px 20px;
+  background-color: #ffffff;
+  border-radius: 10px;
+  box-shadow: 0 5px 20px rgba(0, 0, 0, 0.1);
+  text-align: left;
+  margin-top: 20px; // Khoảng cách với header nếu có
+
+  .hero-text-content {
+    padding-right: 40px; // Khoảng cách giữa text và ảnh
+    @media (max-width: 767px) {
+      padding-right: 0;
+      text-align: center;
+      margin-bottom: 30px;
+    }
+  }
+
+  .hero-title {
+    font-size: 3.2em;
+    font-weight: 800;
+    line-height: 1.2;
+    margin-bottom: 15px;
+    color: #333;
+
+    @media (max-width: 767px) {
+      font-size: 2.5em;
+    }
+  }
+
+  .hero-subtitle {
+    font-size: 1.5em;
+    color: #555;
+    margin-bottom: 25px;
+    display: block; // Để xuống dòng
+    font-weight: 500;
+  }
+
+  .hero-description {
+    font-size: 1.1em;
+    color: #777;
+    line-height: 1.7;
+    margin-bottom: 30px;
+  }
+
+  .hero-cta-button {
+    height: 50px;
+    font-size: 1.1em;
+    font-weight: 600;
+    border-radius: 5px;
+
+    &.ant-btn-primary {
+      background-color: #dc2626;
+      border-color: #dc2626;
+
+      &:hover {
+        background-color: #b91c1c;
+        border-color: #b91c1c;
+      }
+    }
+
+    &.secondary {
+      background-color: #f0f2f5; // Màu xám nhạt
+      color: #333;
+      border-color: #f0f2f5;
+
+      &:hover {
+        background-color: #e0e2e5;
+        border-color: #e0e2e5;
+      }
+    }
+
+    a {
+      color: inherit; // Kế thừa màu chữ từ button
+    }
+
+    @media (max-width: 767px) {
+      width: 100%;
+      margin-bottom: 15px;
+    }
+  }
+
+  .hero-image-wrapper {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+  }
+
+  .hero-image {
+    max-width: 100%;
+    height: auto;
+    border-radius: 10px;
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.15);
+  }
+}
+
+/* --- 2. Về Chúng Tôi --- */
+.about-section {
+  .section-content-row {
+    text-align: left;
+
+    p {
+      font-size: 1.05em;
+      line-height: 1.8;
+      color: #555;
+      margin-bottom: 15px;
+    }
+  }
+  .about-image {
+    width: 100%;
+    height: auto;
+    border-radius: 8px;
+  }
+}
+
+/* --- 3. Sứ Mệnh và Tầm Nhìn --- */
+.mission-vision-section {
+  .ant-card {
+    border: none;
+    padding: 30px;
+    text-align: center;
+    background-color: #fefefe; // Màu nền nhẹ cho card
+    height: 100%; // Đảm bảo chiều cao bằng nhau nếu có thể
+
+    .card-icon {
+      font-size: 3em;
+      margin-bottom: 20px;
+    }
+
+    &.mission-card {
+      .card-icon {
+        color: #007bff; // Màu xanh cho icon sứ mệnh
+      }
+    }
+    &.vision-card {
+      .card-icon {
+        color: #28a745; // Màu xanh lá cho icon tầm nhìn
+      }
+    }
+
+    .card-title {
+      font-size: 1.8em;
+      color: #333;
+      margin-bottom: 10px;
+    }
+
+    .ant-typography {
+      color: #555;
+      line-height: 1.7;
+      display: block;
+    }
+  }
+}
+
+/* --- 4. Điểm Mạnh / Giá Trị Cốt Lõi --- */
+.strengths-section {
+  .strength-card {
+    border: none;
+    padding: 25px;
+    text-align: center;
+    background-color: #fefefe;
+    height: 100%; // Đảm bảo chiều cao bằng nhau
+
+    .strength-icon {
+      font-size: 2.5em;
+      color: #dc2626; // Màu đỏ đặc trưng
+      margin-bottom: 15px;
+    }
+
+    .ant-typography {
+      color: #666;
+      line-height: 1.7;
+      display: block;
+    }
+  }
+}
+
+/* --- 5. Đội Ngũ Giáo Viên (Tóm tắt) --- */
+.teachers-summary-section {
+  .teacher-image {
+    width: 100%;
+    max-width: 250px; // Giới hạn kích thước ảnh giáo viên
+    height: 250px; // Đảm bảo ảnh vuông
+    object-fit: cover; // Cắt ảnh nếu cần
+    border-radius: 50%; // Ảnh tròn
+    margin-bottom: 20px;
+    border: 5px solid #ffffff; // Viền trắng
+    box-sizing: border-box; // Đảm bảo border không làm tăng kích thước
+  }
+  .ant-col {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+  }
+  .teacher-name {
+    font-size: 1.3em;
+    font-weight: 600;
+    color: #333;
+    margin-bottom: 5px;
+  }
+  .teacher-role {
+    font-size: 0.95em;
+    font-weight: 400;
+    color: #888;
+    margin-bottom: 15px;
+  }
+  .teacher-bio-short {
+    font-size: 0.9em;
+    color: #777;
+    line-height: 1.6;
+  }
+}
+
+/* --- 6. Cơ Sở Vật Chất --- */
+.facilities-section {
+  .facility-card {
+    border: none;
+    .ant-card-cover img {
+      height: 220px; // Chiều cao cố định cho ảnh cơ sở vật chất
+      object-fit: cover;
+      border-top-left-radius: 8px; // Bo góc trên cho ảnh trong card
+      border-top-right-radius: 8px;
+    }
+    .ant-card-meta-title {
+      font-size: 1.15em;
+      font-weight: 600;
+      color: #333;
+    }
+    .ant-card-meta-description {
+      color: #777;
+    }
+  }
+}
+
+/* --- 7. Lời Kêu Gọi Hành Động (CTA) --- */
+.cta-section {
+  background-color: #dc2626; // Nền đỏ tươi
+  color: #ffffff;
+  padding: 60px 20px;
+  border-radius: 10px;
+  margin-bottom: 40px; // Khoảng cách với footer
+
+  .cta-title {
+    color: #ffffff;
+    font-size: 2.5em;
+    font-weight: 700;
+    margin-bottom: 15px;
+  }
+
+  .cta-description {
+    color: #ffe0e0; // Màu chữ hơi nhạt hơn
+    font-size: 1.1em;
+    margin-bottom: 30px;
+    display: block;
+  }
+
+  .cta-button.ant-btn-primary {
+    background-color: #ffffff; // Nút trắng
+    border-color: #ffffff;
+    color: #dc2626; // Chữ đỏ
+    height: 55px;
+    font-size: 1.2em;
+    font-weight: 700;
+    border-radius: 8px;
+    padding: 0 30px;
+
+    &:hover {
+      background-color: #f0f0f0;
+      border-color: #f0f0f0;
+      color: #b91c1c;
+    }
+
+    a {
+      color: inherit;
+    }
+  }
+}
+
+
+/* Responsive adjustments */
+@media (max-width: 991px) {
+  .about-hero-section .hero-title {
+    font-size: 2.8em;
+  }
+  .about-hero-section .hero-subtitle {
+    font-size: 1.3em;
+  }
+  .section-heading {
+    font-size: 2em;
+  }
+  .section-subheading {
+    font-size: 1em;
+  }
+  .mission-vision-section .ant-card,
+  .strengths-section .strength-card,
+  .facilities-section .facility-card {
+    margin-bottom: 20px; // Khoảng cách giữa các card trên tablet
+  }
+}
+
+@media (max-width: 767px) {
+  .common-padding {
+    padding: 30px 15px;
+  }
+  .about-hero-section {
+    padding: 40px 15px;
+  }
+  .about-hero-section .hero-title {
+    font-size: 2.2em;
+  }
+  .about-hero-section .hero-subtitle {
+    font-size: 1.1em;
+  }
+  .hero-text-content {
+    order: 2; /* Đặt text dưới ảnh trên mobile */
+  }
+  .hero-image-wrapper {
+    order: 1; /* Đặt ảnh trên text trên mobile */
+    margin-bottom: 20px;
+  }
+  .about-section .section-content-row .ant-col {
+    margin-bottom: 20px;
+  }
+  .mission-vision-section .ant-card,
+  .strengths-section .strength-card,
+  .facilities-section .facility-card {
+    padding: 20px;
+    .ant-typography {
+      font-size: 0.9em;
+    }
+  }
+  .cta-section .cta-title {
+    font-size: 1.8em;
+  }
+  .cta-section .cta-description {
+    font-size: 1em;
+  }
+}

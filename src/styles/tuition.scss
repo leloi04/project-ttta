@@ -1,0 +1,309 @@
+/* src/styles/tuition.scss */
+
+// Sử dụng @use thay vì @import cho các module/biến
+// Đảm bảo đường dẫn này đúng với file _variables.scss của bạn
+@use 'variables' as *;
+@use 'sass:color'; // Import module color để sử dụng color.adjust, color.scale, v.v.
+
+.tuition-page {
+  padding: 40px 20px;
+  background-color: $background-light;
+  min-height: calc(100vh - 64px); // Giả sử chiều cao header là 64px
+  display: flex;
+  justify-content: center;
+  align-items: flex-start; // Căn trên cùng
+
+  .tuition-container {
+    max-width: 1200px; // Giới hạn chiều rộng tối đa
+    width: 100%;
+    margin: 0 auto;
+  }
+
+  .checkout-title {
+    font-size: 2.2em;
+    font-weight: 700;
+    color: $primary-color;
+    margin-bottom: 30px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+
+    .anticon {
+      font-size: 1.2em;
+    }
+  }
+
+  // --- Card Styling for Ant Design components ---
+  .ant-card {
+    border-radius: 12px;
+    box-shadow: $box-shadow;
+    transition: all 0.3s ease;
+
+    .card-title {
+      font-size: 1.4em;
+      font-weight: 600;
+      color: $text-dark;
+      margin-bottom: 20px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+  }
+
+  // --- Course List Table ---
+  .tuition-table-card {
+    padding: 20px;
+
+    .table-responsive {
+      overflow-x: auto; // Cho phép bảng cuộn ngang trên màn hình nhỏ
+      -webkit-overflow-scrolling: touch;
+    }
+
+    .tuition-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-family: $font-family-primary;
+
+      th,
+      td {
+        padding: 15px;
+        text-align: left;
+        border-bottom: 1px solid $border-color;
+      }
+
+      th {
+        // Sử dụng color.adjust để làm sáng màu
+        background-color: rgb(225, 233, 253); // Nền nhẹ cho header
+        color: $primary-color;
+        font-weight: 600;
+        font-size: 0.95em;
+        white-space: nowrap; // Ngăn header text xuống dòng
+      }
+
+      .item-table-row {
+        cursor: pointer;
+        transition: background-color 0.2s ease;
+
+        &:hover {
+          // Sử dụng color.adjust để làm sáng màu
+          background-color: color.adjust($primary-color, $lightness: 48%);
+        }
+
+        &.is-selected {
+          // Sử dụng color.adjust để làm sáng màu
+          background-color: rgb(225, 233, 253);
+          font-weight: 500;
+
+          .course-name {
+            // color: $card-background;
+          }
+          .ant-badge-status-text {
+            // color: $card-background;
+          }
+        }
+
+        .course-info {
+          display: flex;
+          align-items: center;
+          gap: 15px;
+
+          img {
+            width: 60px;
+            height: 60px;
+            object-fit: cover;
+            border-radius: 8px;
+            border: 1px solid $border-color;
+          }
+
+          .course-name {
+            font-weight: 500;
+            color: $text-dark;
+            transition: color 0.2s ease;
+          }
+        }
+        .ant-badge-status-text {
+            font-weight: 500; // Làm đậm text status
+        }
+      }
+    }
+  }
+
+  // --- Payment Details Card ---
+  .tuition-payment-card {
+    padding: 20px;
+    background-color: $card-background;
+    display: flex;
+    flex-direction: column;
+    min-height: 100%; // Đảm bảo card có chiều cao đầy đủ như cột bên trái
+
+    .payment-summary,
+    .payment-options,
+    .voucher-section,
+    .total-payment-section {
+      margin-bottom: 20px;
+      padding-bottom: 15px; // Thêm padding dưới
+      // Sử dụng color.adjust để làm sáng màu viền
+      border-bottom: 1px dashed color.adjust($border-color, $lightness: 10%); // Đường kẻ nét đứt nhẹ
+      &:last-child {
+        border-bottom: none; // Bỏ đường kẻ cuối cùng
+        padding-bottom: 0;
+      }
+
+      h4 {
+        font-size: 1.15em;
+        font-weight: 600;
+        color: $text-dark;
+        margin-bottom: 15px;
+        display: flex;
+        align-items: center;
+        gap: 8px;
+      }
+
+      p {
+        margin-bottom: 8px;
+        font-size: 1em;
+        color: $text-light;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+
+        strong {
+          color: $text-dark;
+        }
+
+        span {
+          font-weight: 500;
+          color: $primary-color;
+        }
+        .highlight-text {
+            font-size: 1.1em;
+            font-weight: 600;
+            color: $error-color; // Màu đỏ cho số tiền cần thanh toán
+        }
+      }
+    }
+
+    .payment-radio-group {
+      width: 100%;
+      .ant-space-item {
+        width: 100%;
+      }
+      .ant-radio-wrapper {
+        display: flex; // Cho phép nội dung Radio.Group nằm trên nhiều dòng
+        align-items: flex-start;
+        span.ant-radio + * {
+            padding-left: 8px; // Điều chỉnh khoảng cách giữa radio button và text
+            padding-right: 8px;
+        }
+      }
+    }
+
+    .month-radio-group {
+      margin-top: 10px;
+      padding-left: 24px; // Thụt vào một chút
+      width: 100%;
+      .ant-space-item {
+        width: 100%;
+      }
+      .ant-radio-wrapper {
+        font-size: 0.95em;
+        color: $text-light;
+        &:hover {
+          color: $primary-color;
+        }
+      }
+    }
+
+    .custom-amount-input {
+      width: 100%;
+      margin-top: 10px;
+    }
+
+    .voucher-section {
+        .applied-voucher, .voucher-discount {
+            font-size: 0.95em;
+            margin-top: 10px;
+            color: $secondary-color; // Màu xanh lá cho voucher áp dụng thành công
+            font-weight: 500;
+            display: block; // Đảm bảo mỗi dòng là một block
+        }
+        .voucher-discount {
+            color: $accent-color; // Màu vàng cho số tiền giảm giá
+        }
+    }
+
+    .total-payment-section {
+      margin-top: auto; // Đẩy phần tổng tiền xuống dưới cùng
+      border-bottom: none;
+      padding-bottom: 0;
+
+      .final-total {
+        font-size: 1.2em;
+        font-weight: 700;
+        color: $text-dark;
+        text-align: center;
+        margin-bottom: 20px;
+
+        .amount {
+          color: $error-color;
+          font-size: 1.1em;
+        }
+      }
+
+      .checkout-button {
+        height: 50px;
+        font-size: 1.2em;
+        font-weight: 600;
+        background-color: $primary-color; // Sử dụng màu chủ đạo
+        border-color: $primary-color;
+
+        &:hover {
+          // Sử dụng color.adjust để làm tối màu
+          background-color: color.adjust($primary-color, $lightness: -10%);
+          border-color: color.adjust($primary-color, $lightness: -10%);
+        }
+      }
+    }
+  }
+}
+
+// --- Responsive Adjustments ---
+@media (max-width: 991px) {
+  .tuition-page {
+    padding: 20px 15px; // Giảm padding trên mobile
+  }
+
+  .tuition-table-card,
+  .tuition-payment-card {
+    margin-bottom: 20px; // Thêm khoảng cách khi các cột xếp chồng
+  }
+
+  .checkout-title {
+    font-size: 1.8em;
+    margin-bottom: 20px;
+  }
+
+  .tuition-table {
+    font-size: 0.9em; // Chữ nhỏ hơn trên mobile
+    th, td {
+        padding: 10px;
+    }
+    .course-info {
+        img {
+            width: 40px;
+            height: 40px;
+            gap: 10px;
+        }
+    }
+  }
+
+  .tuition-payment-card {
+    .card-title {
+      font-size: 1.2em;
+    }
+    .final-total {
+        font-size: 1.3em;
+    }
+  }
+}

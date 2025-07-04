@@ -1,0 +1,276 @@
+/* src/login.scss */
+
+@use "sass:color"; // For color manipulation
+
+:root {
+  --color-white: #ffffff;
+  --color-light-gray: #f0f2f5;
+  --color-dark-gray: #333;
+  --color-black: #121212;
+  --color-blue: #1a73e8; // This is the color value you need
+  --color-glass-bg: rgba(255, 255, 255, 0.15);
+  --color-glass-border: rgba(255, 255, 255, 0.3);
+  --color-text-light: rgba(255, 255, 255, 0.8);
+  --color-input-bg: rgba(255, 255, 255, 0.05);
+  --color-input-border: rgba(255, 255, 255, 0.2);
+  --color-button-bg: rgba(255, 255, 255, 0.1);
+  --color-button-border: rgba(255, 255, 255, 0.3);
+
+  --shadow-glass: 0 8px 32px 0 rgba(0, 0, 0, 0.37);
+  --shadow-button: 0 2px 5px rgba(0, 0, 0, 0.2);
+}
+
+body {
+  margin: 0;
+  font-family: 'Inter', sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  overflow: hidden;
+}
+
+.login-page {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 100vh;
+  width: 100vw;
+  background: url('https://st.ebomb.edu.vn/src/mshoajunior-image/2023/02/04/mshoajunior-trung-tam-tieng-anh-cho-tre-em-o-tphcm-8.jpg') no-repeat center center / cover;
+  position: relative;
+  overflow: hidden;
+
+  .background-overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.5);
+    z-index: 1;
+  }
+
+  .main {
+    position: relative;
+    z-index: 2;
+    width: 100%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+  }
+
+  .container {
+    max-width: 1200px;
+    width: 100%;
+    padding: 20px;
+    box-sizing: border-box;
+  }
+
+  .wrapper {
+    max-width: 450px;
+    width: 100%;
+    margin: 40px auto;
+    padding: 40px;
+    background: var(--color-glass-bg);
+    border-radius: 16px;
+    box-shadow: var(--shadow-glass);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    border: 1px solid var(--color-glass-border);
+    box-sizing: border-box;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+  }
+
+  .heading {
+    text-align: center;
+    margin-bottom: 30px;
+
+    .text-large {
+      font-size: 2.5em;
+      font-weight: 700;
+      color: var(--color-white);
+      text-shadow: 0 0 10px rgba(0, 0, 0, 0.5);
+      margin-bottom: 10px;
+    }
+
+    .form-description {
+      font-size: 1.1em;
+      color: var(--color-text-light);
+      margin-top: 0;
+    }
+  }
+
+  .login-form {
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+
+    .input-group {
+      position: relative;
+      display: flex;
+      align-items: center;
+      background: var(--color-input-bg);
+      border-radius: 8px;
+      border: 1px solid var(--color-input-border);
+      overflow: hidden;
+      transition: all 0.3s ease;
+
+      &:focus-within {
+        border-color: var(--color-blue);
+        box-shadow: 0 0 0 2px rgba(26, 115, 232, 0.3);
+      }
+
+      .input-icon {
+        padding: 12px;
+        color: var(--color-text-light);
+        flex-shrink: 0;
+      }
+
+      .input-field {
+        flex-grow: 1;
+        padding: 12px 15px;
+        background: transparent;
+        border: none;
+        outline: none;
+        color: var(--color-white);
+        font-size: 1em;
+        width: 100%;
+
+        &::placeholder {
+          color: rgba(255, 255, 255, 0.6);
+        }
+
+        &:-webkit-autofill,
+        &:-webkit-autofill:hover,
+        &:-webkit-autofill:focus,
+        &:-webkit-autofill:active {
+          -webkit-box-shadow: 0 0 0px 1000px var(--color-input-bg) inset !important;
+          -webkit-text-fill-color: var(--color-white) !important;
+          border: 1px solid var(--color-input-border) !important;
+        }
+      }
+    }
+
+    .options-group {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.95em;
+      color: var(--color-text-light);
+      margin-top: 10px;
+
+      .remember-me {
+        display: flex;
+        align-items: center;
+        cursor: pointer;
+
+        input[type="checkbox"] {
+          margin-right: 8px;
+          accent-color: var(--color-blue);
+        }
+      }
+
+      .forgot-password-link {
+        color: var(--color-blue);
+        text-decoration: none;
+        transition: color 0.3s ease;
+
+        &:hover {
+          // FIX: Use color.adjust with the direct hex value for --color-blue
+          color: color.adjust(#1a73e8, $lightness: 10%); /* Lighten on hover */
+          text-decoration: underline;
+        }
+      }
+    }
+
+    .login-button {
+      width: 100%;
+      padding: 15px 20px;
+      background: var(--color-button-bg);
+      border: 1px solid var(--color-button-border);
+      border-radius: 8px;
+      color: var(--color-white);
+      font-size: 1.2em;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      box-shadow: var(--shadow-button);
+      text-transform: uppercase;
+      letter-spacing: 1px;
+
+      &:hover {
+        background: rgba(255, 255, 255, 0.25);
+        border-color: rgba(255, 255, 255, 0.5);
+      }
+
+      &:disabled {
+        background: rgba(255, 255, 255, 0.05);
+        border-color: rgba(255, 255, 255, 0.1);
+        cursor: not-allowed;
+        opacity: 0.7;
+      }
+    }
+  }
+
+  .footer-links {
+    margin-top: 30px;
+    text-align: center;
+    font-size: 0.85em;
+    color: rgba(255, 255, 255, 0.6);
+  }
+}
+
+/* Responsive Adjustments */
+@media (max-width: 768px) {
+  .login-page {
+    .wrapper {
+      padding: 30px;
+      margin: 20px auto;
+    }
+
+    .heading {
+      margin-bottom: 20px;
+      .text-large {
+        font-size: 2em;
+      }
+      .form-description {
+        font-size: 1em;
+      }
+    }
+
+    .login-form {
+      gap: 15px;
+      .input-group {
+        .input-field {
+          padding: 10px 12px;
+        }
+      }
+      .login-button {
+        padding: 12px 15px;
+        font-size: 1.1em;
+      }
+    }
+
+    .options-group {
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 10px;
+    }
+  }
+}
+
+@media (max-width: 480px) {
+  .login-page {
+    .wrapper {
+      padding: 20px;
+      border-radius: 12px;
+    }
+
+    .heading {
+      .text-large {
+        font-size: 1.8em;
+      }
+    }
+  }
+}
