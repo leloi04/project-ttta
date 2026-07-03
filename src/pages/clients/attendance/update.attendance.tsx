@@ -194,9 +194,9 @@ const AttendanceUpdatePage = (props: IProps) => {
         <Card className={styles['attendance-container']}>
           <div className={styles.header}>
             <h2>
-              <CheckCircleOutlined /> Điểm Danh Học Sinh
+              <CheckCircleOutlined /> Cập nhật điểm danh
             </h2>
-            <p>Buổi học: Lớp Học ABC - Ngày: {currentAttendanceDate}</p>
+            <p>Buổi học ngày: {currentAttendanceDate}</p>
           </div>
 
           <Table

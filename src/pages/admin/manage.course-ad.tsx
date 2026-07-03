@@ -7,9 +7,9 @@ import { useEffect, useRef, useState } from 'react';
 import { dateRangeValid, FORMAT_DATE } from '@/services/helper';
 import { deleteVoucherAPI, getCourseAdAPI, getPaymentAPI } from '@/services/api';
 import dayjs from 'dayjs';
-import CreateVoucher from '@/components/admin/voucher/create.voucher';
-import ViewDetailVoucher from '@/components/admin/voucher/detail.voucher';
-import UpdateVoucher from '@/components/admin/voucher/update.voucher';
+import CreateCourseAd from '@/components/admin/course-ad/create.course-ad';
+import ViewDetailCourseAd from '@/components/admin/course-ad/detail.course-ad';
+import UpdateCourseAd from '@/components/admin/course-ad/update.course-ad';
 
 // export const waitTimePromise = async (time: number = 100) => {
 //   return new Promise((resolve) => {
@@ -221,20 +221,20 @@ const ManageCourseAdPage = () => {
         ]}
       />
 
-      <CreateVoucher
+      <CreateCourseAd
         openModal={openModal}
         setOpenModal={setOpenModal}
         refreshTable={refreshTable}
       />
 
-      <ViewDetailVoucher
+      <ViewDetailCourseAd
         openViewDetail={openViewDetail}
         setOpenViewDetail={setOpenViewDetail}
         viewDataDetail={viewDataDetail}
         setViewDataDetail={setViewDataDetail}
       />
 
-      <UpdateVoucher
+      <UpdateCourseAd
         openModalUpdate={openModalUpdate}
         setOpenModalUpdate={setOpenModalUpdate}
         refreshTable={refreshTable}

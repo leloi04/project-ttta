@@ -176,7 +176,7 @@ const AttendanceDetailPage = (props: IProps) => {
             <h2>
               <CheckCircleOutlined /> Điểm Danh Học Sinh
             </h2>
-            <p>Buổi học: Lớp Học ABC - Ngày: {currentAttendanceDate}</p>
+            <p>Buổi học ngày: {currentAttendanceDate}</p>
           </div>
 
           <Table

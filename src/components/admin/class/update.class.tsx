@@ -72,7 +72,7 @@ const UpdateClass = (props: IProps) => {
 
   useEffect(() => {
     const fetchListCourse = async () => {
-      const res = await getCoursesAPI('');
+      const res = await getCoursesAPI('pageSize=10000');
       if (res.data && res.data.result) {
         const listCourse = res.data.result.map(course => {
           return {
@@ -86,7 +86,7 @@ const UpdateClass = (props: IProps) => {
     fetchListCourse();
 
     const fetchListCurriculum = async () => {
-      const res = await getCurriculumAPI('');
+      const res = await getCurriculumAPI('pageSize=10000');
       if (res.data && res.data.result) {
         const listCurriculum = res.data.result.map(curriculum => {
           return {

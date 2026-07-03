@@ -1,5 +1,8 @@
+import { PARENT_ROLE_ID } from '@/components/context/app.constant';
+import { useCurrentApp } from '@/components/context/app.context';
 import {
   createPaymentAPI,
+  getChildrenAPI,
   getLessonsOfMonthAPI,
   getTuitionUSerAPI,
   getVoucherAPI,
@@ -25,12 +28,14 @@ import {
   Divider,
   Empty,
   Badge,
+  Select,
 } from 'antd';
 import { useEffect, useMemo, useState } from 'react';
 import { redirect, useNavigate } from 'react-router-dom';
 import 'styles/tuition.scss';
 
 const TuitionPage = () => {
+  const { user, children } = useCurrentApp();
   const [dataTuition, setDataTuition] = useState<ITuition[]>([]);
   const [dataVoucher, setDataVoucher] = useState<IVoucher | null>(null);
   const [selectedIndex, setSelectedIndex] = useState<number | null>(null);
@@ -45,6 +50,8 @@ const TuitionPage = () => {
   const [appliedVoucherCode, setAppliedVoucherCode] = useState<string>('');
   const [lessonsOfMonth, setLessonsOfMonth] = useState<{ month: number; count: number }[]>([]);
   const [optionsOfMonth, setOptionsOfMonth] = useState<{ value: number; label: string }[]>([]);
+  const [listChildren, setListChildren] = useState<{ value: string; label: string }[]>([]);
+  const [idChildren, setIdChildren] = useState<string | undefined>(children[0]);
   const { message } = App.useApp();
   const nagivator = useNavigate();
 
@@ -53,9 +60,25 @@ const TuitionPage = () => {
     return `${amount.toLocaleString('vi-VN')} VNĐ`;
   };
 
+  const handleChange = (value: string) => {
+    setIdChildren(value);
+  };
+
   useEffect(() => {
     const fetchTuition = async () => {
-      const tuition = (await getTuitionUSerAPI()) as any;
+      if (children) {
+        const res = await getChildrenAPI(children);
+        const listChildren = res.data.map(item => {
+          return {
+            value: item._id,
+            label: item.name,
+          };
+        });
+        setListChildren(listChildren);
+      }
+      const tuition = idChildren
+        ? ((await getTuitionUSerAPI(idChildren)) as any)
+        : ((await getTuitionUSerAPI()) as any);
       if (tuition?.data && tuition?.data.length > 0) {
         setIsExist(true);
         setDataTuition(tuition.data as any);
@@ -76,7 +99,7 @@ const TuitionPage = () => {
     };
 
     fetchTuition();
-  }, []);
+  }, [idChildren]);
 
   useEffect(() => {
     const fetchData = async () => {
@@ -230,8 +253,20 @@ const TuitionPage = () => {
     <div className="tuition-page">
       <div className="container tuition-container">
         <h2 className="text-center mb-4 checkout-title">
-          <BookOutlined /> Thanh Toán Học Phí
+          <BookOutlined />{' '}
+          {user?.role._id == PARENT_ROLE_ID ? 'Thanh Toán Học Phí cho con ' : 'Thanh Toán Học Phí'}
+          {user?.role._id == PARENT_ROLE_ID ? (
+            <Select
+              defaultValue={children[0]}
+              style={{ width: 120 }}
+              onChange={handleChange}
+              options={listChildren}
+            />
+          ) : (
+            ''
+          )}
         </h2>
+
         <Row gutter={[24, 24]}>
           <Col xs={24} lg={16}>
             {' '}

@@ -5,7 +5,7 @@ import {
   TEACHER_ROLE_ID,
   USER_ROLE_ID,
 } from '@/components/context/app.constant';
-import { createUser } from '@/services/api';
+import { createUser, getStudentAPI } from '@/services/api';
 import { PieChartOutlined } from '@ant-design/icons';
 import {
   App,
@@ -21,7 +21,7 @@ import {
   type FormProps,
 } from 'antd';
 import type { RadioChangeEvent } from 'antd/lib';
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 
 interface IProps {
   openModal: boolean;
@@ -46,9 +46,20 @@ const CreateUser = (props: IProps) => {
   const { openModal, refreshTable, setOpenModal } = props;
   const [isSubmit, setIsSubmit] = useState<boolean>(false);
   const [valueGender, setValueGender] = useState<string>('male');
+  const [selectedStudents, setSelectedStudents] = useState<string[]>([]);
   const [valueRole, setValueRole] = useState<string>('');
+  const [OPTIONS, setOPTIONS] = useState<IUserModal[]>([]);
   const { message } = App.useApp();
   const [form] = Form.useForm();
+
+  useEffect(() => {
+    const fetchData = async () => {
+      const listUSer = await getStudentAPI();
+      setOPTIONS(listUSer.data as any);
+    };
+
+    fetchData();
+  }, []);
 
   const handleCancel = () => {
     setOpenModal(false);
@@ -65,10 +76,21 @@ const CreateUser = (props: IProps) => {
 
   const onFinish: FormProps<FieldType>['onFinish'] = async values => {
     const { name, email, password, phone, qualification, specialization } = values;
+    const children = selectedStudents;
     let gender = valueGender;
     let role = valueRole;
     setIsSubmit(true);
-    console.log({ name, email, password, phone, gender, role });
+    console.log({
+      name,
+      email,
+      password,
+      phone,
+      gender,
+      role,
+      children,
+      qualification,
+      specialization,
+    });
     const res = await createUser(
       name,
       email,
@@ -77,7 +99,8 @@ const CreateUser = (props: IProps) => {
       gender,
       role,
       qualification,
-      specialization
+      specialization,
+      children
     );
     if (res.data) {
       message.success('Thêm mới user thành công!');
@@ -89,6 +112,8 @@ const CreateUser = (props: IProps) => {
     }
     setIsSubmit(false);
   };
+
+  const filteredOptions = OPTIONS.filter(o => !selectedStudents.includes(o._id));
 
   return (
     <>
@@ -210,6 +235,36 @@ const CreateUser = (props: IProps) => {
                 rules={[{ required: true, message: 'Please input your specialization!' }]}
               >
                 <Input />
+              </Form.Item>
+            </>
+          ) : (
+            ''
+          )}
+
+          {valueRole == PARENT_ROLE_ID ? (
+            <>
+              <Form.Item<FieldType> label="Children" name="children">
+                <Select
+                  mode="multiple"
+                  placeholder="Chọn con"
+                  labelInValue
+                  value={selectedStudents.map(id => {
+                    const user = filteredOptions.find(u => u._id === id);
+                    return {
+                      value: id,
+                      label: user?.name || id,
+                    };
+                  })}
+                  onChange={values => {
+                    const ids = values.map(v => v.value);
+                    setSelectedStudents(ids);
+                  }}
+                  options={filteredOptions.map(item => ({
+                    value: item._id,
+                    label: item.name,
+                  }))}
+                  optionFilterProp="label"
+                />
               </Form.Item>
             </>
           ) : (

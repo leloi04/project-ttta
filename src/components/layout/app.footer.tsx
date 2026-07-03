@@ -1,141 +1,72 @@
-// src/components/AppFooter.tsx (hoặc nơi bạn đặt component footer)
 import React from 'react';
-import { Layout, Row, Col, Typography, Space, Divider } from 'antd';
-import {
-  FacebookOutlined,
-  YoutubeOutlined,
-  InstagramOutlined,
-  MailOutlined,
-  PhoneOutlined,
-  EnvironmentOutlined,
-} from '@ant-design/icons';
+import { Link } from 'react-router-dom';
+import { Facebook, Instagram, Mail, MapPin, Phone, Youtube } from 'lucide-react';
 import 'styles/footer.scss';
-
-const { Footer } = Layout;
-const { Title, Text, Link } = Typography;
 
 const AppFooter: React.FC = () => {
   return (
-    <Footer className="app-footer">
+    <footer className="app-footer">
       <div className="app-footer-container">
-        <Row gutter={[24, 24]} justify="space-between">
-          {/* Cột 1: Logo và giới thiệu ngắn */}
-          <Col xs={24} sm={24} md={8} lg={6}>
-            <div className="footer-section footer-about">
-              <div style={{ display: 'flex' }}>
-                <img
-                  src="https://otakuusamagazine.com/wp-content/uploads/2020/11/ousa_succubus_albedo-1024x576.jpg"
-                  alt="Trung Tâm Anh Ngữ LDN"
-                  className="footer-logo"
-                />
-                <Title level={4} className="footer-title">
-                  Trung Tâm Anh Ngữ LDN
-                </Title>
-              </div>
-              <Text type="secondary">
-                Nâng tầm tiếng Anh của bạn với phương pháp giảng dạy hiện đại và đội ngũ giáo viên
-                tận tâm.
-              </Text>
-              <div className="footer-social-links">
-                <Link href="#" target="_blank" className="social-icon">
-                  <FacebookOutlined />
-                </Link>
-                <Link href="#" target="_blank" className="social-icon">
-                  <YoutubeOutlined />
-                </Link>
-                <Link href="#" target="_blank" className="social-icon">
-                  <InstagramOutlined />
-                </Link>
-              </div>
-            </div>
-          </Col>
+        <div className="footer-brand">
+          <div className="brand-block footer-logo-block">
+            <span className="brand-mark">LDN</span>
+            <span className="brand-copy">
+              <strong>LDN English Center</strong>
+              <small>Trung tâm tiếng Anh thực chiến</small>
+            </span>
+          </div>
+          <p>
+            Đồng hành cùng học viên xây nền tảng tiếng Anh vững chắc qua lớp học nhỏ, lộ
+            trình rõ ràng và giáo viên theo sát tiến bộ.
+          </p>
+          <div className="footer-social-links">
+            <a href="#" aria-label="Facebook">
+              <Facebook size={18} />
+            </a>
+            <a href="#" aria-label="Youtube">
+              <Youtube size={18} />
+            </a>
+            <a href="#" aria-label="Instagram">
+              <Instagram size={18} />
+            </a>
+          </div>
+        </div>
 
-          {/* Cột 2: Khóa học */}
-          <Col xs={24} sm={12} md={8} lg={6}>
-            <div className="footer-section">
-              <Title level={4} className="footer-title">
-                Khóa học
-              </Title>
-              <ul className="footer-links">
-                <li>
-                  <Link href="/courses">Luyện thi IELTS</Link>
-                </li>
-                <li>
-                  <Link href="/courses">Luyện thi TOEIC</Link>
-                </li>
-                <li>
-                  <Link href="/courses">Tiếng Anh Giao Tiếp</Link>
-                </li>
-                <li>
-                  <Link href="/courses">Tiếng Anh Doanh Nghiệp</Link>
-                </li>
-                <li>
-                  <Link href="/courses">Tiếng Anh Trẻ Em</Link>
-                </li>
-              </ul>
-            </div>
-          </Col>
+        <div className="footer-section">
+          <h3>Khóa học</h3>
+          <Link to="/courses">IELTS Foundation</Link>
+          <Link to="/courses">TOEIC 2 kỹ năng</Link>
+          <Link to="/courses">Giao tiếp người đi làm</Link>
+          <Link to="/courses">Tiếng Anh thiếu nhi</Link>
+        </div>
 
-          {/* Cột 3: Liên kết nhanh */}
-          <Col xs={24} sm={12} md={8} lg={6}>
-            <div className="footer-section">
-              <Title level={4} className="footer-title">
-                Liên kết nhanh
-              </Title>
-              <ul className="footer-links">
-                <li>
-                  <Link href="/#home-blog">Blog & Tin tức</Link>
-                </li>
-                <li>
-                  <Link href="/about">Về chúng tôi</Link>
-                </li>
-                <li>
-                  <Link href="/#home-courses">Các khóa học</Link>
-                </li>
-                <li>
-                  <Link href="/#home-teachers">Đội ngũ giáo viên</Link>
-                </li>
-                <li>
-                  <Link href="/#home-contact">Liên hệ</Link>
-                </li>
-              </ul>
-            </div>
-          </Col>
+        <div className="footer-section">
+          <h3>Học viên</h3>
+          <Link to="/class-schedule">Lịch học</Link>
+          <Link to="/tuition">Học phí</Link>
+          <Link to="/about">Về trung tâm</Link>
+          <Link to="/#home-contact">Đăng ký tư vấn</Link>
+        </div>
 
-          {/* Cột 4: Thông tin liên hệ */}
-          <Col xs={24} sm={24} md={8} lg={6}>
-            <div className="footer-section">
-              <Title level={4} className="footer-title">
-                Thông tin liên hệ
-              </Title>
-              <Space direction="vertical" size={10} className="contact-info">
-                <Text>
-                  <EnvironmentOutlined /> Địa chỉ: Số 123, Đường Trần Duy Hưng, TP. Hà Nội
-                </Text>
-                <Text>
-                  <PhoneOutlined /> Điện thoại: <Link href="tel:+84987654321">0987 654 321</Link>
-                </Text>
-                <Text>
-                  <MailOutlined /> Email:{' '}
-                  <Link href="mailto:info@yourcenter.edu.vn">info@yourcenter.edu.vn</Link>
-                </Text>
-                <Text>Giờ làm việc: T2-T6: 8:00 - 21:00 | T7-CN: 9:00 - 18:00</Text>
-              </Space>
-            </div>
-          </Col>
-        </Row>
-
-        <Divider className="footer-divider" />
-
-        {/* Hàng cuối: Bản quyền */}
-        <div className="footer-bottom">
-          <Text type="secondary">
-            &copy; {new Date().getFullYear()} Trung Tâm Anh Ngữ LDN. All rights reserved.
-          </Text>
-          <Text type="secondary">Designed with ❤️ by YourTeam</Text>
+        <div className="footer-section footer-contact">
+          <h3>Liên hệ</h3>
+          <span>
+            <MapPin size={17} /> 123 Trần Duy Hưng, Hà Nội
+          </span>
+          <span>
+            <Phone size={17} /> 0987 654 321
+          </span>
+          <span>
+            <Mail size={17} /> info@ldn-english.edu.vn
+          </span>
         </div>
       </div>
-    </Footer>
+
+      <div className="footer-bottom">
+        <span>© {new Date().getFullYear()} LDN English Center. All rights reserved.</span>
+        <span>Built for focused learning experiences.</span>
+      </div>
+    </footer>
   );
 };
 

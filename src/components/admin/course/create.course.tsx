@@ -185,30 +185,30 @@ const CreateCourse = (props: IProps) => {
       detail,
       openMode,
     });
-    // const res = await createCourse(
-    //   name,
-    //   ageGroup,
-    //   description,
-    //   maxStudent,
-    //   teacher as any,
-    //   pricePerSession,
-    //   openMode,
-    //   isOpen,
-    //   startDate,
-    //   endDate,
-    //   thumbnail,
-    //   totalSessions,
-    //   detail
-    // );
-    // if (res.data) {
-    //   message.success('Thêm mới course thành công!');
-    //   form.resetFields();
-    //   setOpenModal(false);
-    //   setFileListThumbnail([]);
-    //   refreshTable();
-    // } else {
-    //   message.error((res as any).message);
-    // }
+    const res = await createCourse(
+      name,
+      ageGroup,
+      description,
+      maxStudent,
+      teacher as any,
+      pricePerSession,
+      openMode,
+      isOpen,
+      startDate,
+      endDate,
+      thumbnail,
+      totalSessions,
+      detail
+    );
+    if (res.data) {
+      message.success('Thêm mới course thành công!');
+      form.resetFields();
+      setOpenModal(false);
+      setFileListThumbnail([]);
+      refreshTable();
+    } else {
+      message.error((res as any).message);
+    }
     setIsSubmit(false);
   };
 

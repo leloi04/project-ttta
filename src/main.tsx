@@ -26,13 +26,9 @@ import ManageVoucherPage from './pages/admin/manage.voucher';
 import TuitionCheckout from './pages/clients/tuition';
 import SchedulePage from './pages/clients/schedule';
 import AttendancePage from './pages/clients/attendance';
-import AttendanceDetailPage from './pages/clients/attendance/create.attendance';
-import CurriculumPage from './pages/clients/about';
 import DashboardPage from './pages/admin/dashboard';
 import AboutPage from './pages/clients/about';
 import SalaryPage from './pages/clients/salary';
-import ManageTuitionPage from './pages/admin/manage.payment';
-import ManagePaymentPage from './pages/admin/manage.payment';
 import ManageCourseAdPage from './pages/admin/manage.course-ad';
 
 let router = createBrowserRouter([
@@ -154,14 +150,6 @@ let router = createBrowserRouter([
         ),
       },
       {
-        path: 'payment',
-        element: (
-          <ProtectedRoute>
-            <ManagePaymentPage />
-          </ProtectedRoute>
-        ),
-      },
-      {
         path: 'course-ad',
         element: (
           <ProtectedRoute>
@@ -186,7 +174,37 @@ createRoot(document.getElementById('root')!).render(
     <Provider>
       <App>
         <AppProvider>
-          <ConfigProvider locale={enUS}>
+          <ConfigProvider
+            locale={enUS}
+            theme={{
+              token: {
+                colorPrimary: '#0f766e',
+                colorInfo: '#2563eb',
+                colorSuccess: '#16a34a',
+                colorWarning: '#f59e0b',
+                colorError: '#dc2626',
+                colorText: '#10201f',
+                colorTextSecondary: '#64748b',
+                colorBorder: '#dce7e4',
+                colorBgLayout: '#f6f8f7',
+                borderRadius: 8,
+                fontFamily: 'Inter, Segoe UI, sans-serif',
+              },
+              components: {
+                Button: {
+                  controlHeight: 38,
+                  fontWeight: 700,
+                },
+                Card: {
+                  borderRadiusLG: 12,
+                },
+                Table: {
+                  headerBg: '#f3faf8',
+                  headerColor: '#10201f',
+                },
+              },
+            }}
+          >
             <RouterProvider router={router} />
           </ConfigProvider>
         </AppProvider>

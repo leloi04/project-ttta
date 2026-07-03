@@ -191,7 +191,7 @@ const UpdateVoucher = (props: IProps) => {
         confirmLoading={isSubmit}
       >
         <div className="heading">
-          <h2 className="text text-large">Tạo mới voucher</h2>
+          <h2 className="text text-large">Cập nhật voucher</h2>
           <Divider />
         </div>
         <Form form={form} name="register-form" onFinish={onFinish} autoComplete="off">

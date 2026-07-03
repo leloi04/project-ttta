@@ -22,9 +22,6 @@ const ViewAbsent = (prop: IProps) => {
 
   return (
     <>
-      <Button type="primary" onClick={showDrawer}>
-        Open
-      </Button>
       <Drawer
         title="Chi tiết buổi nghỉ"
         closable={{ 'aria-label': 'Close Button' }}

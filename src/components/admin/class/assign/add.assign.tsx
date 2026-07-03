@@ -10,7 +10,7 @@ import {
   type FormProps,
   type SelectProps,
 } from 'antd';
-import { assignClassAPI, getCoursesAPI, getUserAPI } from '@/services/api';
+import { assignClassAPI, getCoursesAPI, getStudentAPI, getUserAPI } from '@/services/api';
 
 interface IProp {
   openModalAssign: boolean;
@@ -37,9 +37,9 @@ const AddAssignClass = (props: IProp) => {
 
   useEffect(() => {
     const fetchData = async () => {
-      const listUSer = await getUserAPI('pageSize=100');
-      setOPTIONS(listUSer.data.result);
-      const listCourse = await getCoursesAPI('');
+      const listUSer = await getStudentAPI();
+      setOPTIONS(listUSer.data as any);
+      const listCourse = await getCoursesAPI('pageSize=10000');
       setListCourses(listCourse.data.result);
     };
 

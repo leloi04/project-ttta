@@ -1,124 +1,117 @@
-// src/components/AppFooter.scss
+@use "variables" as *;
 
 .app-footer {
-  // Thay đổi dòng này:
-  background-color: #dc2626; // Màu nền đỏ tươi
-  color: #ffffff; // Giữ màu chữ trắng để tương phản tốt với nền đỏ
-  padding: 40px 20px;
-  font-size: 14px;
-  margin-top: 80px;
+  margin-top: 72px;
+  background: #10201f;
+  color: rgba(255, 255, 255, 0.78);
+}
 
+.app-footer-container {
+  width: min(1180px, calc(100% - 32px));
+  margin: 0 auto;
+  padding: 54px 0 38px;
+  display: grid;
+  grid-template-columns: minmax(260px, 1.45fr) repeat(3, minmax(160px, 1fr));
+  gap: 34px;
+}
+
+.footer-brand {
+  p {
+    max-width: 420px;
+    margin: 18px 0 0;
+    color: rgba(255, 255, 255, 0.68);
+  }
+}
+
+.footer-logo-block {
+  color: #fff;
+
+  .brand-mark {
+    box-shadow: none;
+  }
+
+  .brand-copy small {
+    color: rgba(255, 255, 255, 0.62);
+  }
+}
+
+.footer-social-links {
+  display: flex;
+  gap: 10px;
+  margin-top: 22px;
+
+  a {
+    @include flex-center;
+    width: 38px;
+    height: 38px;
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.08);
+    color: #fff;
+    transition: background 0.2s ease;
+
+    &:hover {
+      background: $brand-primary;
+    }
+  }
+}
+
+.footer-section {
+  display: grid;
+  align-content: start;
+  gap: 10px;
+
+  h3 {
+    margin-bottom: 4px;
+    color: #fff;
+    font-size: 15px;
+    text-transform: uppercase;
+  }
+
+  a,
+  span {
+    color: rgba(255, 255, 255, 0.68);
+    text-decoration: none;
+  }
+
+  a:hover {
+    color: #fff;
+  }
+}
+
+.footer-contact span {
+  display: flex;
+  gap: 8px;
+  align-items: flex-start;
+}
+
+.footer-bottom {
+  width: min(1180px, calc(100% - 32px));
+  margin: 0 auto;
+  padding: 18px 0;
+  border-top: 1px solid rgba(255, 255, 255, 0.12);
+  display: flex;
+  justify-content: space-between;
+  gap: 16px;
+  color: rgba(255, 255, 255, 0.52);
+  font-size: 13px;
+}
+
+@media (max-width: 860px) {
   .app-footer-container {
-    max-width: 1200px;
-    margin: 0 auto;
+    grid-template-columns: 1fr 1fr;
   }
 
-  .footer-section {
-    margin-bottom: 20px;
+  .footer-brand {
+    grid-column: 1 / -1;
   }
+}
 
-  .footer-logo {
-    height: 30px;
-    width: 30px;
-    border-radius: 50%;
-    object-fit: cover;
-    margin-right: 12px;
-  }
-
-  .footer-title {
-    color: #ffffff; // Tiêu đề vẫn trắng để nổi bật
-    margin-bottom: 15px !important;
-    font-size: 1.2em !important;
-    font-weight: 600;
-  }
-
-  .ant-typography {
-    color: #f0f0f0; // Màu chữ thứ cấp nhẹ nhàng hơn, nhưng vẫn sáng
-    line-height: 1.8;
-  }
-
-  .footer-social-links {
-    margin-top: 20px;
-    .social-icon {
-      display: inline-block;
-      font-size: 24px;
-      color: #ffffff; // Icon màu trắng
-      margin-right: 15px;
-      transition: color 0.3s ease;
-
-      &:hover {
-        color: #ffcc00; // Có thể đổi màu hover thành vàng để tạo điểm nhấn
-      }
-    }
-  }
-
-  .footer-links {
-    list-style: none;
-    padding: 0;
-    margin: 0;
-
-    li {
-      margin-bottom: 10px;
-
-      &:last-child {
-        margin-bottom: 0;
-      }
-    }
-
-    .ant-typography {
-      color: #f0f0f0; // Link màu trắng
-      transition: color 0.3s ease;
-
-      &:hover {
-        color: #ffcc00; // Màu vàng khi hover
-        text-decoration: underline;
-      }
-    }
-  }
-
-  .contact-info .ant-typography {
-    display: flex;
-    align-items: flex-start;
-    gap: 8px;
-  }
-
-  .footer-divider.ant-divider {
-    background-color: rgba(255, 255, 255, 0.2); // Đường phân cách trắng nhẹ
-    margin: 30px 0;
+@media (max-width: 560px) {
+  .app-footer-container {
+    grid-template-columns: 1fr;
   }
 
   .footer-bottom {
-    text-align: center;
-    .ant-typography {
-      color: #e0e0e0; // Màu chữ bản quyền
-      font-size: 0.85em;
-      margin: 5px 0;
-      display: block;
-    }
-  }
-
-  /* Responsive adjustments */
-  @media (max-width: 768px) {
-    text-align: center;
-    .footer-section {
-      &:not(:last-child) {
-        margin-bottom: 30px;
-      }
-    }
-    .footer-logo {
-      margin-left: auto;
-      margin-right: auto;
-    }
-    .footer-social-links {
-      display: flex;
-      justify-content: center;
-      margin-top: 15px;
-    }
-    .footer-links {
-      text-align: center;
-    }
-    .contact-info .ant-typography {
-      justify-content: center;
-    }
+    flex-direction: column;
   }
 }

@@ -1,13 +1,97 @@
+@use "variables" as *;
+
+@import url("https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap");
+
 * {
   box-sizing: border-box;
   margin: 0;
   padding: 0;
-  font-family: 'Inter', sans-serif;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  min-width: 320px;
+  overflow-x: hidden;
+  background: $background-light;
+  color: $text-dark;
+  font-family: $font-family-primary;
+  line-height: 1.55;
+  text-rendering: optimizeLegibility;
+}
+
+img {
+  display: block;
+  max-width: 100%;
+}
+
+a {
+  color: inherit;
+}
+
+button,
+input,
+textarea,
+select {
+  font: inherit;
 }
 
 .container {
-  max-width: 1200px !important;
+  width: min(1180px, calc(100% - 32px));
+  max-width: 1180px !important;
   margin: 0 auto;
-  padding: 0 20px;
-  align-items: 'center';
+  padding: 0;
+}
+
+.ant-btn {
+  border-radius: 8px;
+  font-weight: 600;
+  box-shadow: none;
+}
+
+.ant-btn-primary {
+  background: $brand-primary;
+  border-color: $brand-primary;
+
+  &:hover,
+  &:focus {
+    background: $brand-primary-dark !important;
+    border-color: $brand-primary-dark !important;
+  }
+}
+
+.ant-card {
+  border-color: $border-color;
+  border-radius: 10px;
+}
+
+.ant-input,
+.ant-input-number,
+.ant-select-selector,
+.ant-picker {
+  border-radius: 8px !important;
+}
+
+.ant-table-wrapper {
+  .ant-table {
+    border-radius: 10px;
+  }
+
+  .ant-table-thead > tr > th {
+    background: #f3faf8 !important;
+    color: $text-dark !important;
+    font-weight: 700 !important;
+  }
+}
+
+.ant-pro-card,
+.ant-pro-table-search,
+.ant-pro-table-list-toolbar-container {
+  border-radius: 10px !important;
+}
+
+::selection {
+  background: rgba($brand-primary, 0.18);
 }

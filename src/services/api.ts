@@ -56,7 +56,8 @@ const createUser = (
   gender: string,
   role: string,
   qualification?: string,
-  specialization?: string
+  specialization?: string,
+  children?: string[]
 ) => {
   const urlBackend = '/users';
   return axios.post<IBackendRes<IRegister>>(urlBackend, {
@@ -68,6 +69,7 @@ const createUser = (
     role,
     specialization,
     qualification,
+    children,
   });
 };
 
@@ -486,8 +488,8 @@ const deleteVoucherAPI = (_id: string) => {
 };
 
 // Tuition
-const getTuitionUSerAPI = () => {
-  const urlBackend = `/tuition/cost`;
+const getTuitionUSerAPI = (id?: string) => {
+  const urlBackend = id ? `/tuition/cost?idChildren=${id}` : `/tuition/cost`;
   return axios.post<IBackendRes<ITuition>>(urlBackend);
 };
 
@@ -584,6 +586,27 @@ const getCourseAdAPI = (query: string) => {
   return axios.get<IBackendRes<IModalPaginate<ICourseAd>>>(urlBackend);
 };
 
+const createCourseAdAPI = (
+  title: string,
+  description: string,
+  imageUrl: string,
+  type: string,
+  targetCourseId: string,
+  startDate: string,
+  endDate: string
+) => {
+  const urlBackend = `/course-ad`;
+  return axios.post<IBackendRes<ICourseAd>>(urlBackend, {
+    title,
+    description,
+    imageUrl,
+    type,
+    targetCourseId,
+    startDate,
+    endDate,
+  });
+};
+
 export {
   loginAPI,
   fetchAccountAPI,
@@ -648,4 +671,5 @@ export {
   getPopupAPI,
   getSliderAPI,
   getCourseAdAPI,
+  createCourseAdAPI,
 };

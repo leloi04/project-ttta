@@ -1,43 +1,40 @@
 import { logoutAPI } from '@/services/api';
-import { ShoppingCartOutlined } from '@ant-design/icons';
-import {
-  Avatar,
-  Badge,
-  Dropdown,
-  Input,
-  Modal,
-  Popover,
-  Row,
-  Tabs,
-  type MenuProps,
-  type TabsProps,
-} from 'antd';
-import { Header } from 'antd/es/layout/layout';
+import { Avatar, Dropdown, Modal, Tabs, type MenuProps, type TabsProps } from 'antd';
 import { useCurrentApp } from 'components/context/app.context';
 import { useState } from 'react';
 import { Link, NavLink, useNavigate } from 'react-router-dom';
-// import UserInfo from "@/pages/client/user/user.info";
-// import UserChangePassword from "@/pages/client/user/user.repassword";
+import {
+  BookOpen,
+  CalendarDays,
+  CreditCard,
+  GraduationCap,
+  LayoutDashboard,
+  LogIn,
+  MapPin,
+  Menu,
+  Phone,
+  UserRound,
+} from 'lucide-react';
 import '@/styles/header.scss';
 import { PARENT_ROLE_ID, TEACHER_ROLE_ID } from '../context/app.constant';
 import UserInfo from '@/pages/clients/users/user.info';
 import UserChangePassword from '@/pages/clients/users/user.repassword';
 
 const AppHeader = () => {
-  const { user, setUser, setIsAuthenticated } = useCurrentApp();
-  const { isAuthenticated } = useCurrentApp();
+  const { user, setUser, setIsAuthenticated, isAuthenticated } = useCurrentApp();
   const navigation = useNavigate();
-  const urlAvatar = `${import.meta.env.VITE_BACKEND_URL}/images/avatar/${user?.avatar}`;
-  // let cartCount = carts ? carts.length : 0;
   const [modalUpdateInfo, setModalUpdateInfo] = useState<boolean>(false);
-  const isParentRole = user?.role._id == PARENT_ROLE_ID ? true : false;
-  const isTeacherRole = user?.role._id == TEACHER_ROLE_ID ? true : false;
+  const [mobileOpen, setMobileOpen] = useState(false);
+  const isTeacherRole = user?.role._id === TEACHER_ROLE_ID;
+  const urlAvatar = `${import.meta.env.VITE_BACKEND_URL}/images/avatar/${user?.avatar}`;
+
   const handleLogout = async () => {
     const res = await logoutAPI();
     if (res.data) {
       setUser(null);
       setIsAuthenticated(false);
       localStorage.removeItem('access_token');
+      navigation('/');
     }
   };
 
@@ -55,168 +52,123 @@ const AppHeader = () => {
   ];
 
   const items: MenuProps['items'] = [
+    ...(user?.role.name === 'ADMIN'
+      ? [
+          {
+            label: <Link to="/admin">Trang quản trị</Link>,
+            key: 'dashboard',
+            icon: <LayoutDashboard size={16} />,
+          },
+        ]
+      : []),
     {
-      label: <label onClick={() => setModalUpdateInfo(true)}>Quản lý tài khoản</label>,
+      label: <span onClick={() => setModalUpdateInfo(true)}>Tài khoản của tôi</span>,
       key: 'profile',
+      icon: <UserRound size={16} />,
     },
     {
-      label: <label onClick={() => handleLogout()}>Đăng xuất</label>,
+      label: <span onClick={handleLogout}>Đăng xuất</span>,
       key: 'logout',
     },
   ];
 
-  if (user?.role.name === 'ADMIN') {
-    items.unshift({
-      label: <Link to="/admin">Trang quản trị</Link>,
-      key: 'dashboard',
-    });
-  }
-
-  // const contentPopover = (
-  //   <div style={{ width: '450px' }}>
-  //     {carts?.map((item, index) => {
-  //       return (
-  //         <Row
-  //           key={`index-${index}`}
-  //           style={{
-  //             alignItems: 'center',
-  //             display: 'flex',
-  //             flexWrap: 'nowrap',
-  //             maxWidth: '1200px',
-  //           }}
-  //           gutter={[5, 5]}
-  //         >
-  //           <img
-  //             src={`${import.meta.env.VITE_BACKEND_URL}/images/book/${item.detail.thumbnail}`}
-  //             alt="image"
-  //             style={{ borderRadius: 4, width: '10%', margin: '5px 5px 0 0' }}
-  //           />
-  //           <span style={{ margin: '0 16px 0 4px' }}>{item.detail.mainText}</span>
-  //           <span style={{ marginLeft: 'auto', color: '#de3837' }}>
-  //             {new Intl.NumberFormat('vi-VN', { style: 'currency', currency: 'VND' }).format(
-  //               Number(item.detail.price)
-  //             )}
-  //           </span>
-  //         </Row>
-  //       );
-  //     })}
-  //     <button
-  //       onClick={() => navigation('order')}
-  //       style={{
-  //         display: 'block',
-  //         margin: '16px 8px 16px auto',
-  //         padding: '8px 12px',
-  //         cursor: 'pointer',
-  //         backgroundColor: '#de3837',
-  //         border: 'none',
-  //         color: '#fff',
-  //       }}
-  //     >
-  //       Xem giỏ hàng
-  //     </button>
-  //   </div>
-  // );
+  const navItems = [
+    { to: '/', label: 'Trang chủ', icon: <GraduationCap size={17} /> },
+    {
+      to: '/class-schedule',
+      label: isTeacherRole ? 'Lịch dạy' : 'Lịch học',
+      icon: <CalendarDays size={17} />,
+    },
+    {
+      to: isTeacherRole ? '/attendance' : '/courses',
+      label: isTeacherRole ? 'Điểm danh' : 'Khóa học',
+      icon: <BookOpen size={17} />,
+    },
+    { to: '/about', label: 'Về LDN', icon: <UserRound size={17} /> },
+    {
+      to: isTeacherRole ? '/salary' : '/tuition',
+      label: isTeacherRole ? 'Lương dạy' : 'Học phí',
+      icon: <CreditCard size={17} />,
+      hidden: user?.role._id === PARENT_ROLE_ID && false,
+    },
+  ];
 
   return (
     <>
       <header className="english-header">
-        <div className="header-container container">
-          <div className="header-top">
-            <div className="logo-section">
-              <img
-                src="https://otakuusamagazine.com/wp-content/uploads/2020/11/ousa_succubus_albedo-1024x576.jpg"
-                alt="LDNCenter Logo"
-                className="logo"
-              />
-              <div className="brand-text">
-                <span className="brand-name">LDNCenter</span>
-                <span className="brand-tagline">Trung tâm tiếng Anh chất lượng cao</span>
-              </div>
-            </div>
+        <div className="header-shell">
+          <Link to="/" className="brand-block" onClick={() => setMobileOpen(false)}>
+            <span className="brand-mark">LDN</span>
+            <span className="brand-copy">
+              <strong>LDN English Center</strong>
+              <small>Learn today. Lead tomorrow.</small>
+            </span>
+          </Link>
 
-            <div className="info-section">
-              <div className="info-item">
-                <i className="fa-solid fa-location-dot"></i>
-                <span>123 Trần Duy Hưng, Hà Nội</span>
-              </div>
-              <div className="info-item">
-                <i className="fa-solid fa-phone"></i>
-                <span>(+84) 987 654 321</span>
-              </div>
-              <div className="action-section">
-                {isAuthenticated == true ? (
-                  <Dropdown menu={{ items }} trigger={['click']}>
-                    <div style={{ display: 'flex', alignItems: 'center', cursor: 'pointer' }}>
-                      {urlAvatar.includes('undefined') ? (
-                        <Avatar
-                          style={{ marginRight: 8 }}
-                          src={
-                            <img
-                              src={'http://admission.igntuonline.in/dist/img/UserImage.jpg'}
-                              alt="avatar"
-                            />
-                          }
-                        />
-                      ) : (
-                        <Avatar
-                          style={{ marginRight: 5 }}
-                          src={<img src={urlAvatar} alt="avatar" />}
-                        />
-                      )}
-                      <span style={{ color: '#fff' }}>{user?.name}</span>
-                    </div>
-                  </Dropdown>
-                ) : (
-                  <button onClick={() => navigation('/login')} className="cta-button">
-                    Đăng nhập
-                  </button>
-                )}
-              </div>
-            </div>
+          <div className="header-meta">
+            <span>
+              <MapPin size={16} /> 123 Trần Duy Hưng, Hà Nội
+            </span>
+            <span>
+              <Phone size={16} /> 0987 654 321
+            </span>
           </div>
 
-          <div className="header-bottom">
-            <nav className="nav-menu">
-              <Link to="/" className="text-decoration-none text-white">
-                Trang chủ
-              </Link>
-              {isTeacherRole ? (
-                <Link to="/class-schedule" className="text-decoration-none text-white">
-                  Lịch dạy
-                </Link>
-              ) : (
-                <Link to="/class-schedule" className="text-decoration-none text-white">
-                  Lịch học
-                </Link>
-              )}
-              {isTeacherRole ? (
-                <Link to="/attendance" className="text-decoration-none text-white">
-                  Điểm danh lớp học
-                </Link>
-              ) : (
-                <Link to="/courses" className="text-decoration-none text-white">
-                  Các khóa học
-                </Link>
-              )}
-              <Link to="/about" className="text-decoration-none text-white">
-                Về chúng tôi
-              </Link>
-              {isTeacherRole ? (
-                <Link to="/salary" className="text-decoration-none text-white">
-                  Lương bổng
-                </Link>
-              ) : (
-                <Link to="/tuition" className="text-decoration-none text-white">
-                  Đóng học phí
-                </Link>
-              )}
-            </nav>
+          <button
+            className="mobile-menu-button"
+            type="button"
+            onClick={() => setMobileOpen(prev => !prev)}
+            aria-label="Mở menu"
+          >
+            <Menu size={22} />
+          </button>
+
+          <div className="account-area">
+            {isAuthenticated ? (
+              <Dropdown menu={{ items }} trigger={['click']} placement="bottomRight">
+                <button className="account-button" type="button">
+                  <Avatar
+                    size={34}
+                    src={
+                      !urlAvatar.includes('undefined')
+                        ? urlAvatar
+                        : 'http://admission.igntuonline.in/dist/img/UserImage.jpg'
+                    }
+                  />
+                  <span>{user?.name}</span>
+                </button>
+              </Dropdown>
+            ) : (
+              <button onClick={() => navigation('/login')} className="login-button">
+                <LogIn size={17} /> Đăng nhập
+              </button>
+            )}
           </div>
         </div>
+
+        <nav className={`main-nav ${mobileOpen ? 'is-open' : ''}`}>
+          <div className="main-nav-inner">
+            {navItems
+              .filter(item => !item.hidden)
+              .map(item => (
+                <NavLink
+                  key={item.to}
+                  to={item.to}
+                  end={item.to === '/'}
+                  onClick={() => setMobileOpen(false)}
+                  className={({ isActive }) => (isActive ? 'active' : '')}
+                >
+                  {item.icon}
+                  {item.label}
+                </NavLink>
+              ))}
+          </div>
+        </nav>
       </header>
+
       <Modal
-        width={'50%'}
-        title={<p>Quản lý tài khoản</p>}
+        width={720}
+        title="Quản lý tài khoản"
         footer={false}
         open={modalUpdateInfo}
         onCancel={() => setModalUpdateInfo(false)}

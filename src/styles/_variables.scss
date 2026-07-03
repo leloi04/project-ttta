@@ -1,64 +1,37 @@
-// src/styles/_variables.scss
+@use "sass:color";
 
-// Colors
-$primary-color: #1890ff;
-$success-color: #52c41a;
-$warning-color: #faad14;
-$error-color: #ff4d4f;
-$info-color: #1890ff; // Often same as primary
-$text-color: #333;
-$text-color-secondary: #666;
-$border-color-base: #d9d9d9;
-$background-color-light: #f0f2f5;
+$brand-primary: #0f766e;
+$brand-primary-dark: #115e59;
+$brand-primary-soft: #ccfbf1;
+$brand-secondary: #f59e0b;
+$brand-accent: #2563eb;
+$brand-danger: #dc2626;
+
+$primary-color: $brand-primary;
+$secondary-color: #16a34a;
+$success-color: #16a34a;
+$warning-color: $brand-secondary;
+$accent-color: $brand-secondary;
+$error-color: $brand-danger;
+$info-color: $brand-accent;
+
+$text-dark: #10201f;
+$text-color: $text-dark;
+$text-light: #64748b;
+$text-color-secondary: $text-light;
+$muted-text: #7b8a8a;
+
+$background-light: #f6f8f7;
+$background-color-light: $background-light;
 $background-color-card: #ffffff;
-$shadow-base: rgba(0, 0, 0, 0.08);
+$card-background: #ffffff;
+$surface-soft: #eef7f5;
+$border-color: #dce7e4;
+$border-color-base: $border-color;
 
-// Spacing
-$spacing-xs: 4px;
-$spacing-sm: 8px;
-$spacing-md: 16px;
-$spacing-lg: 24px;
-$spacing-xl: 32px;
+$font-family-primary: "Inter", "Segoe UI", sans-serif;
+$font-family-secondary: "Inter", "Segoe UI", sans-serif;
 
-// Border Radius
-$border-radius-base: 8px;
-$border-radius-lg: 12px;
-
-// Ví dụ: src/styles/_variables.scss
-// Bạn có thể tạo file này và import nó vào tuition.scss
-$primary-color: #4096ff; // Màu chủ đạo (Ant Design Blue)
-$secondary-color: #52c41a; // Ví dụ: màu cho "success"
-$accent-color: #faad14; // Ví dụ: màu cho "warning"
-$error-color: #ff4d4f; // Màu lỗi
-$text-dark: #333; // Màu chữ đậm
-$text-light: #666; // Màu chữ nhạt
-$background-light: #f0f2f5; // Màu nền tổng thể
-$card-background: #fff; // Màu nền của các card
-$border-color: #d9d9d9; // Màu đường viền
-$font-family-primary: 'Poppins', sans-serif; // Ví dụ font chữ
-$font-family-secondary: 'Roboto', sans-serif; // Ví dụ font chữ phụ
-$box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1); // Box shadow nhẹ
-
-
-// src/styles/_variables.scss
-
-// Colors
-$primary-color: #0056b3; // Darker, more professional blue
-$secondary-color: #28a745; // Green for action buttons
-$accent-color: #ffc107; // Gold/yellow for ratings
-$info-color: #17a2b8; // Light blue for general info (e.g., tags)
-$error-color: #dc3545; // Red for errors or discounts
-$text-dark: #343a40; // Dark grey for primary text
-$text-light: #6c757d; // Lighter grey for secondary text
-$background-light: #f4f7f6; // Very light grey background for the page
-$card-background: #ffffff; // White background for cards
-$border-color: #e0e0e0; // Light grey border
-
-// Typography
-$font-family-primary: 'Roboto', sans-serif; // A clean, readable sans-serif font
-$font-family-secondary: 'Montserrat', sans-serif; // A modern, slightly bolder font for headings
-
-// Spacing
 $spacing-xxs: 4px;
 $spacing-xs: 8px;
 $spacing-sm: 12px;
@@ -67,13 +40,33 @@ $spacing-lg: 24px;
 $spacing-xl: 32px;
 $spacing-xxl: 48px;
 
-// Shadows
-$box-shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.1);
-$box-shadow-md: 0 4px 12px rgba(0, 0, 0, 0.08);
-$box-shadow-lg: 0 8px 24px rgba(0, 0, 0, 0.12);
-
-// Border Radius
-$border-radius-xs: 4px;
+$border-radius-xs: 6px;
 $border-radius-sm: 8px;
-$border-radius-md: 12px;
-$border-radius-lg: 16px;
+$border-radius-base: 8px;
+$border-radius-md: 10px;
+$border-radius-lg: 14px;
+
+$shadow-base: rgba(15, 23, 42, 0.08);
+$box-shadow-sm: 0 1px 2px rgba(15, 23, 42, 0.06), 0 1px 8px rgba(15, 23, 42, 0.04);
+$box-shadow-md: 0 14px 36px rgba(15, 23, 42, 0.09);
+$box-shadow-lg: 0 24px 70px rgba(15, 23, 42, 0.14);
+$box-shadow: $box-shadow-md;
+
+@mixin flex-center {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+@mixin card-shadow {
+  box-shadow: $box-shadow-sm;
+}
+
+@mixin focus-ring {
+  outline: none;
+  box-shadow: 0 0 0 3px rgba($brand-primary, 0.16);
+}
+
+@function brand-tint($lightness) {
+  @return color.adjust($brand-primary, $lightness: $lightness);
+}

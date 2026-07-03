@@ -1,0 +1,138 @@
+@use "variables" as *;
+
+.admin-layout {
+  min-height: 100vh;
+  background: $background-light;
+}
+
+.admin-sider {
+  background: #10201f !important;
+
+  .ant-layout-sider-children {
+    display: flex;
+    flex-direction: column;
+  }
+}
+
+.admin-brand {
+  min-height: 78px;
+  padding: 18px 16px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  color: #fff;
+
+  > span {
+    @include flex-center;
+    width: 42px;
+    height: 42px;
+    flex: 0 0 auto;
+    border-radius: 12px;
+    background: linear-gradient(135deg, $brand-primary, $brand-accent);
+    font-weight: 800;
+  }
+
+  div {
+    display: grid;
+    gap: 1px;
+  }
+
+  small {
+    color: rgba(255, 255, 255, 0.56);
+  }
+}
+
+.admin-menu {
+  flex: 1;
+  padding: 6px 10px 18px;
+  background: transparent !important;
+  border: 0 !important;
+
+  .ant-menu-item {
+    min-height: 42px;
+    border-radius: 10px;
+    color: rgba(255, 255, 255, 0.72);
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    &:hover,
+    &.ant-menu-item-selected {
+      background: rgba(255, 255, 255, 0.1) !important;
+      color: #fff !important;
+    }
+  }
+}
+
+.admin-main {
+  background: $background-light;
+}
+
+.admin-header {
+  height: 72px;
+  padding: 0 24px;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  background: rgba(255, 255, 255, 0.92);
+  border-bottom: 1px solid $border-color;
+  backdrop-filter: blur(14px);
+
+  .collapse-button {
+    width: 42px;
+    height: 42px;
+    border-radius: 10px;
+    background: #f3faf8;
+  }
+
+  div {
+    display: grid;
+  }
+
+  span {
+    color: $text-light;
+    font-size: 13px;
+  }
+}
+
+.admin-content {
+  padding: 24px;
+}
+
+.admin-page-surface {
+  min-height: calc(100vh - 120px);
+  padding: 22px;
+  border: 1px solid $border-color;
+  border-radius: 16px;
+  background: #fff;
+  box-shadow: $box-shadow-sm;
+}
+
+.admin-page-surface {
+  .ant-pro-table,
+  .ant-pro-card {
+    border-radius: 12px;
+  }
+
+  .ant-pro-table-list-toolbar-title {
+    color: $text-dark;
+    font-size: 22px;
+    font-weight: 800;
+  }
+
+  .ant-table-tbody > tr:hover > td {
+    background: #f3faf8 !important;
+  }
+}
+
+@media (max-width: 760px) {
+  .admin-content {
+    padding: 14px;
+  }
+
+  .admin-page-surface {
+    padding: 14px;
+  }
+}
